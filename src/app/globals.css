@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -127,4 +127,20 @@
   html {
     @apply font-sans;
   }
+}
+
+@keyframes glowing-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); /* Tailwind emerald-500 */
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-glow {
+  animation: glowing-ring 2s infinite;
 }
