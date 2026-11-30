@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "contract:emit": "prisma contract emit",
-    "vercel-build": "prisma generate && prisma migrate deploy && next build",
-    "postinstall": "prisma generate"
+    "vercel-build": "prisma contract emit && prisma db migrate && next build",
+    "postinstall": "prisma contract emit"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
