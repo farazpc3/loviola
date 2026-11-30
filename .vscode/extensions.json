@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    // 原有核心（保持不变）
+    "Prisma.prisma",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "SuhelMakkad.shadcn-ui",
+    "dsznajder.es7-react-js-snippets",
+    "steoates.autoimport",
+    "DotENV",
+
+    // 新增：GitHub 官方 PR/Issue 管理
+    "GitHub.vscode-pull-request-github",
+    // 新增：Vercel 部署监控与环境变量管理
+    "frenco.vscode-vercel"
+  ]
+}
