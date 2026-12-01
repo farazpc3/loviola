@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65" />
+      <stop offset="100%" stop-color="#E91E63" />
+    </linearGradient>
+  </defs>
+
+  <!-- Artistic Polygon Border (Optimized for small sizes) -->
+  <path 
+    d="M 30,12 
+       C 55,5 80,12 92,30 
+       C 100,50 95,75 75,90 
+       C 55,105 20,95 10,75 
+       C 0,55 5,20 30,12 Z" 
+    fill="white" 
+    stroke="url(#brandGradient)" 
+    stroke-width="10" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+
+  <!-- "SH" Monogram Text -->
+  <text 
+    x="50" 
+    y="68" 
+    text-anchor="middle" 
+    font-family="'Inter', 'Helvetica Neue', sans-serif" 
+    font-weight="900" 
+    font-size="44" 
+    fill="#111827" 
+    letter-spacing="-2"
+  >
+    SH
+  </text>
+  
+  <!-- Accent Dot -->
+  <circle cx="75" cy="80" r="4" fill="url(#brandGradient)" />
+</svg>

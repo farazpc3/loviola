@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
 
 export default function TopBanner() {
   const [isVisible, setIsVisible] = useState(true);
@@ -9,14 +10,7 @@ export default function TopBanner() {
   if (!isVisible) return null;
 
   return (
-    <div
-      className="relative w-full bg-[#0b132b] text-white py-2.5 px-4 flex items-center justify-center overflow-hidden"
-      // Optional: Add a background image if you have one for those red/blue dots
-      style={{
-        backgroundImage: 'url("/your-banner-bg.jpg")',
-        backgroundSize: 'cover',
-      }}
-    >
+    <div className="relative w-full bg-[#0b132b] text-white py-2.5 px-4 flex items-center justify-center overflow-hidden">
       {/* Decorative gradient to mimic the red corner in your screenshot */}
       <div className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-red-600/80 to-transparent pointer-events-none" />
 
@@ -31,7 +25,7 @@ export default function TopBanner() {
 
       {/* Banner Text */}
       <a
-        href="https://t.me/YOUR_CHANNEL"
+        href={TELEGRAM_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="text-sm sm:text-base font-bold tracking-wide hover:text-gray-200 transition-colors z-10"
