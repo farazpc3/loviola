@@ -7,10 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "catalog": "node scripts\\catalog.mjs",
-    "catalog:import": "node scripts\\import-telegram-catalog.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:import": "node scripts/import-telegram-catalog.mjs",
+    "catalog:import:apply": "node scripts/import-telegram-catalog.mjs --apply",
     "contract:emit": "prisma contract emit",
-    "vercel-build": "prisma contract emit && prisma db migrate && next build",
+    "vercel-build": "prisma contract emit && prisma db migrate && pnpm run catalog:import:apply && next build",
     "postinstall": "prisma contract emit"
   },
   "dependencies": {

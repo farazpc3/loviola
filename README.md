@@ -38,17 +38,20 @@ them into the configured database:
 
 ```bash
 pnpm run catalog:import
-pnpm run catalog:import -- --apply
+pnpm run catalog:import:apply
 ```
 
-The importer is idempotent and only adds missing products. It does not import
-the 776 uncaptioned photos. Telegram captions label the extracted prices as
-wholesale/cooperation prices, so imported products start with an unconfirmed
-price. The storefront asks customers to confirm prices with support instead of
-showing a wholesale price or a misleading zero. Review retail prices, then use
-the catalog manager's **Edit product price** option to publish the confirmed
-price. The source manifest remains in `data/telegram-products.json`; the raw
-export is kept outside `public` in the ignored `data/telegram-export` folder.
+The importer is idempotent and only adds missing products. Vercel runs it after
+database migrations during each deployment, using the same `DATABASE_URL` as
+the app, so the manifest is present in the database that deployment reads. It
+does not import the 776 uncaptioned photos. Telegram captions label the
+extracted prices as wholesale/cooperation prices, so imported products start
+with an unconfirmed price. The storefront asks customers to confirm prices with
+support instead of showing a wholesale price or a misleading zero. Review
+retail prices, then use the catalog manager's **Edit product price** option to
+publish the confirmed price. The source manifest remains in
+`data/telegram-products.json`; the raw export is kept outside `public` in the
+ignored `data/telegram-export` folder.
 
 ## Storefront behavior
 

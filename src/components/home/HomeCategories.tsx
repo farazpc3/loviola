@@ -30,6 +30,10 @@ const categoryStyles = [
     slug: 'bdsm',
     image: '/category-images/bdsm.jpg',
   },
+  {
+    slug: 'other',
+    image: '/category-images/extra.jpg',
+  },
 ];
 
 export const fallbackCategories: HomeCategory[] = [

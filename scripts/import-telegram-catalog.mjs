@@ -100,14 +100,11 @@ async function main() {
     db.orm.public.Category.all(),
     db.orm.public.Product.select('slug').all(),
   ]);
-  const categoryBySlug = new Map(
-    existingCategories.map((category) => [category.slug, category]),
-  );
   const existingSlugs = new Set(existingProducts.map((product) => product.slug));
   const categoriesToCreate = Object.values(categoryDetails).filter(
     (category, index, categories) =>
       categories.findIndex((item) => item.slug === category.slug) === index &&
-      !categoryBySlug.has(category.slug),
+      !existingCategories.some((existing) => existing.slug === category.slug),
   );
   const productsToCreate = products.filter(
     (product) => !existingSlugs.has(product.slug),
@@ -133,27 +130,35 @@ async function main() {
     return;
   }
 
-  for (const category of categoriesToCreate) {
-    const created = await db.orm.public.Category.create(category);
-    categoryBySlug.set(created.slug, created);
+  if (categoriesToCreate.length > 0) {
+    await db.orm.public.Category.createAll(categoriesToCreate, {
+      onConflict: 'skip',
+    });
   }
 
-  let inserted = 0;
-  for (const product of productsToCreate) {
+  const categories = await db.orm.public.Category.all();
+  const categoryBySlug = new Map(
+    categories.map((category) => [category.slug, category]),
+  );
+  const productRows = productsToCreate.map((product) => {
     const category = categoryBySlug.get(product.category.slug);
     if (!category) {
       throw new Error(`Database category not found: ${product.category.slug}`);
     }
 
-    await db.orm.public.Product.create({
+    return {
       name: product.name,
       slug: product.slug,
       price: product.price,
       image: product.image,
       isBestseller: false,
       categoryId: category.id,
+    };
+  });
+  if (productRows.length > 0) {
+    await db.orm.public.Product.createAll(productRows, {
+      onConflict: 'skip',
     });
-    inserted += 1;
   }
 
   const importedSlugs = products.map((product) => product.slug);
@@ -174,8 +179,8 @@ async function main() {
       {
         mode: 'applied',
         categoriesAvailable: categoryBySlug.size,
-        productsAdded: inserted,
-        alreadyPresent: products.length - inserted,
+        productsSubmitted: productRows.length,
+        alreadyPresentAtStart: products.length - productsToCreate.length,
         importedProductsVerified: verifiedProducts.length,
         pricesAssignedAsUnconfirmed: verifiedProducts.filter(
           (product) => product.price === 0,

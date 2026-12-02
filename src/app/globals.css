@@ -49,6 +49,7 @@
 }
 
 :root {
+  --site-background-pattern: url('/patterns/sensual-light.svg');
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -84,6 +85,7 @@
 }
 
 .dark {
+  --site-background-pattern: url('/patterns/sensual-dark.svg');
   color-scheme: dark;
   --background: oklch(0.17 0.012 160);
   --foreground: oklch(0.94 0.008 160);
@@ -124,6 +126,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--site-background-pattern);
+    background-repeat: repeat;
+    background-size: 360px 360px;
   }
   html {
     @apply font-sans;
