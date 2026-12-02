@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/site';
 
 const documents: Record<
   string,
@@ -19,11 +21,12 @@ const documents: Record<
   shipping: {
     title: 'ارسال و بسته‌بندی',
     introduction:
-      'روش، هزینه و زمان ارسال به مقصد و شرایط هر سفارش بستگی دارد.',
+      'روش، هزینه و زمان ارسال هنگام هماهنگی سفارش از طریق پشتیبانی تلگرام مشخص می‌شود.',
     sections: [
       'پیش از هماهنگی خرید، هزینه و زمان تقریبی ارسال را از پشتیبانی استعلام کنید.',
       'برای پرسش درباره محرمانگی بسته‌بندی، پیش از ثبت سفارش با پشتیبانی هماهنگ کنید.',
       'هیچ مبلغ ارسال یا زمان تحویلی در جمع سبد خرید محاسبه یا تضمین نمی‌شود.',
+      'پیش‌پرداخت لازم نیست؛ کالا را هنگام تحویل دریافت کنید و پیش از پرداخت آن را بررسی و آزمایش کنید.',
     ],
   },
   terms: {
@@ -33,7 +36,8 @@ const documents: Record<
     sections: [
       'قیمت یا موجودی نمایش‌داده‌شده ممکن است نیاز به تأیید پشتیبانی داشته باشد.',
       'افزودن محصول به سبد یا رفتن به تلگرام به معنی ثبت سفارش یا پرداخت نیست.',
-      'در این نسخه پرداخت آنلاین، ثبت سفارش و پیگیری سفارش در حساب کاربری فعال نیست.',
+      'ثبت نهایی سفارش فقط از طریق پشتیبانی تلگرام انجام می‌شود؛ این سایت پرداخت یا ثبت سفارش آنلاین ندارد.',
+      'پیش‌پرداخت لازم نیست و امکان بررسی و آزمایش کالا پیش از پرداخت هنگام تحویل فراهم است.',
     ],
   },
 };
@@ -54,6 +58,26 @@ export default function LegalPage({
       <LegalContent params={params} />
     </Suspense>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/legal/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const document = documents[slug];
+
+  if (!document) {
+    return {
+      title: 'صفحه پیدا نشد',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return createPageMetadata({
+    title: document.title,
+    description: document.introduction,
+    path: `/legal/${slug}`,
+  });
 }
 
 async function LegalContent({

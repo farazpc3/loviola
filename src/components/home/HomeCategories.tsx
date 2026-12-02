@@ -1,13 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  Heart,
-  PackageOpen,
-  Radio,
-  Sparkles,
-  WandSparkles,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export type HomeCategory = {
@@ -16,51 +9,36 @@ export type HomeCategory = {
   slug: string;
 };
 
-const categoryStyles: {
-  slug: string;
-  name: string;
-  icon: LucideIcon;
-  tone: string;
-}[] = [
+const categoryStyles = [
   {
     slug: 'dildo',
-    name: 'دیلدو',
-    icon: WandSparkles,
-    tone: 'bg-rose-50 text-rose-500',
+    image: '/category-images/strapon-dildo.webp',
   },
   {
     slug: 'vibrator',
-    name: 'ویبراتور',
-    icon: Radio,
-    tone: 'bg-violet-50 text-violet-500',
+    image: '/category-images/vibrator.jpg',
   },
   {
     slug: 'wearable',
-    name: 'واژن مصنوعی',
-    icon: Heart,
-    tone: 'bg-pink-50 text-pink-500',
+    image: '/category-images/vagina.jpg',
   },
   {
     slug: 'butt-plug',
-    name: 'بات پلاگ',
-    icon: Sparkles,
-    tone: 'bg-sky-50 text-sky-500',
+    image: '/category-images/butt-plug.jpg',
   },
   {
     slug: 'bdsm',
-    name: 'BDSM',
-    icon: PackageOpen,
-    tone: 'bg-orange-50 text-orange-500',
+    image: '/category-images/bdsm.jpg',
   },
 ];
 
-export const fallbackCategories: HomeCategory[] = categoryStyles.map(
-  (category) => ({
-    id: category.slug,
-    name: category.name,
-    slug: category.slug,
-  }),
-);
+export const fallbackCategories: HomeCategory[] = [
+  { id: 'dildo', name: 'دیلدو', slug: 'dildo' },
+  { id: 'vibrator', name: 'ویبراتور', slug: 'vibrator' },
+  { id: 'wearable', name: 'واژن مصنوعی', slug: 'wearable' },
+  { id: 'butt-plug', name: 'بات پلاگ', slug: 'butt-plug' },
+  { id: 'bdsm', name: 'BDSM', slug: 'bdsm' },
+];
 
 export default function HomeCategories({
   categories,
@@ -80,6 +58,7 @@ export default function HomeCategories({
             دسته‌بندی محصولات
           </h2>
         </div>
+
         <Button
           variant="ghost"
           size="sm"
@@ -99,27 +78,29 @@ export default function HomeCategories({
           const style = categoryStyles.find(
             (item) => item.slug === category.slug,
           );
-          const Icon = style?.icon ?? Sparkles;
 
           return (
             <Button
               key={category.id}
               variant="ghost"
-              className="group h-auto min-h-28 min-w-0 flex-col gap-3 rounded-2xl border border-stone-100 bg-white px-2 py-4 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-100 hover:bg-white hover:shadow-md sm:min-h-32"
+              className="group relative h-auto min-h-32 min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 p-0 text-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-stone-100 hover:shadow-md sm:min-h-40"
               render={<Link href={`/category/${category.slug}`} />}
             >
-              <span
-                className={`flex size-12 items-center justify-center rounded-2xl transition-transform group-hover:scale-105 sm:size-14 ${
-                  style?.tone ?? 'bg-emerald-50 text-emerald-600'
-                }`}
-              >
-                <Icon
-                  aria-hidden="true"
-                  className="size-6 sm:size-7"
-                  strokeWidth={1.7}
+              {style && (
+                <Image
+                  src={style.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 33vw, 20vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-              </span>
-              <span className="max-w-full truncate text-xs font-semibold sm:text-sm">
+              )}
+
+              {/* Dark gradient for readable text */}
+              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+              {/* Category name */}
+              <span className="absolute inset-x-0 bottom-0 z-10 truncate px-2 py-3 text-center text-xs font-extrabold text-white drop-shadow-md sm:px-3 sm:py-4 sm:text-sm">
                 {category.name}
               </span>
             </Button>

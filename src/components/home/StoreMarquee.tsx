@@ -1,22 +1,22 @@
-import { Truck, BadgeCheck, ShieldCheck, Headset } from 'lucide-react';
+import { Banknote, PackageCheck, Send, ShieldCheck } from 'lucide-react';
 import './StoreMarquee.css';
 
 const items = [
   {
-    icon: Truck,
-    text: 'تهران و حومه پرداخت درب منزل',
+    icon: Send,
+    text: 'ثبت سفارش فقط از طریق پشتیبانی تلگرام',
   },
   {
-    icon: BadgeCheck,
-    text: 'وارداتی و اورجینال',
+    icon: Banknote,
+    text: 'بدون پیش‌پرداخت؛ پرداخت هنگام تحویل',
+  },
+  {
+    icon: PackageCheck,
+    text: 'بررسی و آزمایش کالا پیش از پرداخت',
   },
   {
     icon: ShieldCheck,
-    text: 'کاملاً امن با بسته‌بندی محرمانه',
-  },
-  {
-    icon: Headset,
-    text: 'پشتیبانی همیشگی کنار شما ۷/۲۴',
+    text: 'بسته‌بندی محرمانه',
   },
 ];
 

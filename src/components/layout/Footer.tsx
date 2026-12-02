@@ -14,13 +14,16 @@ export default function Footer() {
             <div className="text-sm text-gray-600 leading-relaxed space-y-3">
               <div className="flex gap-2 items-start">
                 <span className="text-rose-500 font-bold mt-0.5">•</span>
-                <p>هزینه و زمان ارسال بر اساس مقصد، هنگام هماهنگی سفارش اعلام می‌شود.</p>
+                <p>
+                  ثبت سفارش نهایی فقط از طریق پشتیبانی تلگرام انجام می‌شود؛
+                  افزودن محصول به سبد به معنی ثبت سفارش نیست.
+                </p>
               </div>
               <div className="flex gap-2 items-start">
                 <span className="text-rose-500 font-bold mt-0.5">•</span>
                 <p>
-                  بسته‌بندی محرمانه و روش‌های پرداخت پیش از ثبت نهایی سفارش با
-                  پشتیبانی هماهنگ می‌شود.
+                  پیش‌پرداخت لازم نیست؛ کالا را در محل تحویل بگیرید و پیش از
+                  پرداخت بررسی کنید. هزینه و زمان ارسال با پشتیبانی هماهنگ می‌شود.
                 </p>
               </div>
             </div>
@@ -71,10 +74,10 @@ export default function Footer() {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0088cc] hover:bg-[#0077b3] text-white px-8 py-3 text-sm font-bold transition-colors w-full sm:w-auto shadow-sm"
             >
               <Send className="h-5 w-5" />
-              <span>کانال تلگرام {BRAND_NAME_FA}</span>
+              <span>ثبت سفارش از طریق پشتیبانی تلگرام</span>
             </a>
             <p className="text-xs text-gray-400 mt-2 text-left md:text-right">
-              پاسخگویی سریع در تمام ایام هفته
+              برای نهایی‌کردن سفارش، در تلگرام با پشتیبانی هماهنگ کنید.
             </p>
           </div>
         </div>

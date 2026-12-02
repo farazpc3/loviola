@@ -45,3 +45,5 @@ dist/
 
 .vercel
 .env*
+!.env.example
+/data/telegram-export/

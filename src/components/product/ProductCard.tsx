@@ -51,10 +51,12 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
           </h3>
           <div className="flex items-end justify-between gap-2 border-t border-stone-100 pt-3">
             <span className="text-[11px] font-medium text-stone-500">
-              قیمت نهایی
+              {product.price > 0 ? 'قیمت نهایی' : 'قیمت محصول'}
             </span>
-            <p className="text-sm font-black text-stone-900">
-              {formatToman(product.price)}
+            <p className="text-left text-xs font-black text-stone-900 sm:text-sm">
+              {product.price > 0
+                ? formatToman(product.price)
+                : 'استعلام در تلگرام'}
             </p>
           </div>
         </div>

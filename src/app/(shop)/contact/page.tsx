@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import { ArrowLeft, Headphones, Send, ShieldCheck } from 'lucide-react';
 import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { createPageMetadata } from '@/lib/site';
+
+export const metadata = createPageMetadata({
+  title: 'تماس و پشتیبانی',
+  description:
+    'برای راهنمایی و ثبت سفارش از طریق پشتیبانی تلگرام شاپ هورنی با ما در ارتباط باشید.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (
@@ -17,12 +25,13 @@ export default function ContactPage() {
           <Headphones aria-hidden="true" className="size-6" />
         </div>
         <h2 className="mt-4 text-lg font-black text-stone-900">
-          برای موجودی، ارسال و ثبت سفارش پیام دهید
+          ثبت سفارش فقط از طریق پشتیبانی تلگرام
         </h2>
         <p className="mt-2 text-sm leading-7 text-stone-600">
-          پشتیبانی از طریق کانال تلگرام شاپ هورنی، راهنمای ثبت سفارش و روش‌های
-          هماهنگی را در اختیار شما می‌گذارد. اطلاعات حساس خود را در پیام عمومی
-          منتشر نکنید.
+          برای ثبت سفارش، موجودی و هماهنگی ارسال از طریق تلگرام با پشتیبانی
+          در ارتباط باشید. پیش‌پرداخت لازم نیست؛ کالا را در محل تحویل بگیرید و
+          پیش از پرداخت بررسی و آزمایش کنید. اطلاعات حساس را در پیام عمومی
+          کانال منتشر نکنید.
         </p>
 
         <a
@@ -32,7 +41,7 @@ export default function ContactPage() {
           className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1688c9] px-5 text-sm font-bold text-white transition hover:bg-[#0877b8] sm:w-auto"
         >
           <Send aria-hidden="true" className="size-4" />
-          باز کردن کانال تلگرام
+          ورود به تلگرام و ارتباط با پشتیبانی
         </a>
       </div>
 

@@ -1,16 +1,60 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Check, LockKeyhole, PackageCheck, Send } from 'lucide-react';
+import {
+  ArrowLeft,
+  Banknote,
+  LockKeyhole,
+  PackageCheck,
+  Send,
+} from 'lucide-react';
 import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import AddToCartButton from '@/components/cart/AddToCartButton';
 import ProductCard, {
   type ProductCardData,
 } from '@/components/product/ProductCard';
 import { db } from '@/prisma/db';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { BRAND_NAME, TELEGRAM_CHANNEL_URL } from '@/lib/brand';
 import { formatToman } from '@/lib/money';
+import { createPageMetadata } from '@/lib/site';
+
+async function getProductBySlug(slug: string) {
+  await connection();
+  return db.orm.public.Product.where({ slug }).first();
+}
+
+function decodeProductSlug(slug: string) {
+  try {
+    return decodeURIComponent(slug);
+  } catch (error) {
+    if (error instanceof URIError) return '';
+    throw error;
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/product/[slug]'>): Promise<Metadata> {
+  const slug = decodeProductSlug((await params).slug);
+  const product = await getProductBySlug(slug);
+
+  if (!product) {
+    return {
+      title: 'محصول پیدا نشد',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = `${product.name} را در ${BRAND_NAME} ببینید. ثبت سفارش فقط از طریق پشتیبانی تلگرام انجام می‌شود؛ پرداخت هنگام تحویل و پس از بررسی کالا است.`;
+
+  return createPageMetadata({
+    title: product.name,
+    description,
+    path: `/product/${encodeURIComponent(product.slug)}`,
+  });
+}
 
 export default function ProductPage({
   params,
@@ -35,9 +79,8 @@ async function ProductContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  await connection();
-  const { slug } = await params;
-  const product = await db.orm.public.Product.where({ slug }).first();
+  const slug = decodeProductSlug((await params).slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
   const [category, relatedProducts] = await Promise.all([
@@ -123,8 +166,10 @@ async function ProductContent({
 
           <div className="mt-5 border-y border-stone-100 py-5">
             <p className="text-xs font-medium text-stone-500">قیمت محصول</p>
-            <p className="mt-1 text-2xl font-black text-emerald-900">
-              {formatToman(product.price)}
+            <p className="mt-1 text-xl font-black text-emerald-900">
+              {product.price > 0
+                ? formatToman(product.price)
+                : 'پس از تأیید موجودی در تلگرام اعلام می‌شود'}
             </p>
           </div>
 
@@ -134,12 +179,16 @@ async function ProductContent({
               بسته‌بندی محرمانه
             </li>
             <li className="flex items-center gap-2 text-sm text-stone-700">
-              <PackageCheck className="size-4 text-emerald-700" />
-              هماهنگی ارسال و پرداخت با پشتیبانی
+              <Banknote className="size-4 text-emerald-700" />
+              بدون پیش‌پرداخت؛ پرداخت هنگام تحویل
             </li>
             <li className="flex items-center gap-2 text-sm text-stone-700">
-              <Check className="size-4 text-emerald-700" />
-              برای جزئیات محصول و موجودی پیام دهید
+              <PackageCheck className="size-4 text-emerald-700" />
+              بررسی و آزمایش کالا پیش از پرداخت
+            </li>
+            <li className="flex items-center gap-2 text-sm text-stone-700">
+              <Send className="size-4 text-emerald-700" />
+              ثبت سفارش فقط از طریق پشتیبانی تلگرام
             </li>
           </ul>
 
@@ -154,7 +203,7 @@ async function ProductContent({
             className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200 text-sm font-bold text-stone-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800"
           >
             <Send aria-hidden="true" className="size-4" />
-            پرسش از پشتیبانی در تلگرام
+            پرسش و ثبت سفارش از طریق پشتیبانی تلگرام
           </a>
         </div>
       </section>

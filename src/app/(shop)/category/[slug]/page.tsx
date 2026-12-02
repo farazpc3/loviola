@@ -1,12 +1,54 @@
-import { Suspense } from 'react';
+import { cache, Suspense } from 'react';
 import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import ProductCard from '@/components/product/ProductCard';
+import CatalogFilters from '@/components/catalog/CatalogFilters';
+import CatalogPagination from '@/components/catalog/CatalogPagination';
 import {
   fallbackCategories,
   type HomeCategory,
 } from '@/components/home/HomeCategories';
+import {
+  getCatalogPage,
+  getCatalogPageNumber,
+  getCatalogSort,
+  getSearchParam,
+} from '@/lib/catalog';
 import { db } from '@/prisma/db';
+import { BRAND_NAME } from '@/lib/brand';
+import { createPageMetadata } from '@/lib/site';
+
+const getCategoryBySlug = cache(async (slug: string) => {
+  await connection();
+  return db.orm.public.Category.where({ slug }).first();
+});
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/category/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const category = await getCategoryBySlug(slug);
+  const fallbackCategory = fallbackCategories.find((item) => item.slug === slug);
+  const categoryName = category?.name ?? fallbackCategory?.name;
+
+  if (!categoryName) {
+    return {
+      title: 'دسته‌بندی پیدا نشد',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = `محصولات دسته‌بندی ${categoryName} را در ${BRAND_NAME} ببینید. برای موجودی و ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.`;
+
+  return createPageMetadata({
+    title: categoryName,
+    description,
+    ...(category
+      ? { path: `/category/${encodeURIComponent(category.slug)}` }
+      : { robots: { index: false, follow: false } }),
+  });
+}
 
 export default function CategoryPage({
   params,
@@ -32,14 +74,17 @@ async function CategoryContent({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ sort?: string }>;
+  searchParams: Promise<{
+    q?: string | string[];
+    sort?: string | string[];
+    page?: string | string[];
+  }>;
 }) {
-  await connection();
-  const [{ slug }, { sort = 'newest' }] = await Promise.all([
+  const [{ slug }, queryParams] = await Promise.all([
     params,
     searchParams,
   ]);
-  const category = await db.orm.public.Category.where({ slug }).first();
+  const category = await getCategoryBySlug(slug);
   const fallbackCategory: HomeCategory | undefined = fallbackCategories.find(
     (item) => item.slug === slug,
   );
@@ -47,22 +92,17 @@ async function CategoryContent({
 
   if (!categoryName) notFound();
 
-  const products = category
-    ? sort === 'price-asc'
-      ? await db.orm.public.Product.where({ categoryId: category.id })
-          .orderBy((product) => product.price.asc())
-          .limit(24)
-          .all()
-      : sort === 'price-desc'
-        ? await db.orm.public.Product.where({ categoryId: category.id })
-            .orderBy((product) => product.price.desc())
-            .limit(24)
-            .all()
-        : await db.orm.public.Product.where({ categoryId: category.id })
-            .orderBy((product) => product.createdAt.desc())
-            .limit(24)
-            .all()
-    : [];
+  const query = getSearchParam(queryParams.q);
+  const sort = getCatalogSort(queryParams.sort);
+  const result = category
+    ? await getCatalogPage({
+        categoryId: category.id,
+        query,
+        page: getCatalogPageNumber(queryParams.page),
+        sort,
+      })
+    : { products: [], total: 0, page: 1, pageCount: 0 };
+  const products = result.products;
 
   return (
     <section className="space-y-5 pb-10">
@@ -75,52 +115,54 @@ async function CategoryContent({
             {categoryName}
           </h1>
           <p className="mt-2 text-sm text-stone-500">
-            محصولات منتخب را بررسی و با خیال آسوده انتخاب کنید.
+            {query
+              ? `نتایج جستجو برای «${query}»`
+              : 'محصولات منتخب را بررسی و با خیال آسوده انتخاب کنید.'}
           </p>
         </div>
-        {products.length > 0 && (
-          <form
-            action={`/category/${slug}`}
-            className="flex items-center gap-2 text-sm text-stone-600"
-          >
-            <label htmlFor="sort-products">مرتب‌سازی</label>
-            <select
-              id="sort-products"
-              name="sort"
-              defaultValue={
-                sort === 'price-asc' || sort === 'price-desc' ? sort : 'newest'
-              }
-              className="h-10 rounded-xl border border-stone-200 bg-white px-3 font-semibold text-stone-800 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-            >
-              <option value="newest">جدیدترین</option>
-              <option value="price-asc">ارزان‌ترین</option>
-              <option value="price-desc">گران‌ترین</option>
-            </select>
-            <button
-              type="submit"
-              className="h-10 rounded-xl bg-emerald-800 px-3 font-bold text-white hover:bg-emerald-900"
-            >
-              اعمال
-            </button>
-          </form>
+        {result.total > 0 && (
+          <span className="text-sm text-stone-500">
+            {result.total.toLocaleString('fa-IR')} محصول
+          </span>
         )}
       </header>
+
+      <CatalogFilters
+        action={`/category/${slug}`}
+        query={query}
+        sort={sort}
+      />
 
       {products.length > 0 ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={{ ...product, category: { name: categoryName } }}
+            />
           ))}
         </div>
       ) : (
         <div className="flex min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/70 px-6 text-center">
           <h2 className="text-base font-bold text-stone-900">
-            محصولی در این دسته‌بندی موجود نیست
+            {query
+              ? 'محصولی با این عبارت در این دسته‌بندی پیدا نشد'
+              : 'محصولی در این دسته‌بندی موجود نیست'}
           </h2>
           <p className="mt-2 text-sm leading-6 text-stone-500">
             محصولات این دسته‌بندی به‌زودی اضافه می‌شوند.
           </p>
         </div>
+      )}
+
+      {category && (
+        <CatalogPagination
+          action={`/category/${slug}`}
+          page={result.page}
+          pageCount={result.pageCount}
+          query={query}
+          sort={sort}
+        />
       )}
     </section>
   );

@@ -28,6 +28,8 @@ export default function CartPageContent() {
     );
   }
 
+  const allPricesKnown = items.every(({ product }) => product.price > 0);
+
   return (
     <section className="space-y-6 pb-10">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -106,7 +108,9 @@ export default function CartPageContent() {
                       {product.name}
                     </Link>
                     <p className="mt-1 text-sm font-black text-emerald-900">
-                      {formatToman(product.price)}
+                      {product.price > 0
+                        ? formatToman(product.price)
+                        : 'قیمت نیازمند استعلام'}
                     </p>
                   </div>
 
@@ -155,10 +159,16 @@ export default function CartPageContent() {
             <h2 className="text-base font-black text-stone-900">
               خلاصه سفارش
             </h2>
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-950">
+              این سبد سفارش نهایی نیست؛ ثبت سفارش فقط در تلگرام انجام می‌شود.
+              پیش‌پرداخت ندارید و کالا را پیش از پرداخت بررسی می‌کنید.
+            </p>
             <div className="flex justify-between gap-3 text-sm text-stone-600">
               <span>جمع محصولات</span>
               <span className="font-bold text-stone-900">
-                {formatToman(subtotal)}
+                {allPricesKnown
+                  ? formatToman(subtotal)
+                  : 'پس از تأیید در تلگرام'}
               </span>
             </div>
             <p className="border-t border-dashed border-stone-200 pt-3 text-xs leading-6 text-stone-500">

@@ -5,13 +5,31 @@ import { connection } from 'next/server';
 import ProductCard, {
   type ProductCardData,
 } from '@/components/product/ProductCard';
+import CatalogFilters from '@/components/catalog/CatalogFilters';
+import CatalogPagination from '@/components/catalog/CatalogPagination';
 import {
   fallbackCategories,
   type HomeCategory,
 } from '@/components/home/HomeCategories';
+import {
+  getCatalogPage,
+  getCatalogPageNumber,
+  getCatalogSort,
+  getSearchParam,
+} from '@/lib/catalog';
 import { db } from '@/prisma/db';
+import { createPageMetadata } from '@/lib/site';
 
-export default function ShopPage() {
+export const metadata = createPageMetadata({
+  title: 'فروشگاه محصولات',
+  description:
+    'دسته‌بندی‌ها و محصولات شاپ هورنی را مرور کنید. برای ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.',
+  path: '/shop',
+});
+
+export default function ShopPage({
+  searchParams,
+}: PageProps<'/shop'>) {
   return (
     <Suspense
       fallback={
@@ -22,19 +40,39 @@ export default function ShopPage() {
         />
       }
     >
-      <ShopContent />
+      <ShopContent searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function ShopContent() {
+async function ShopContent({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    q?: string | string[];
+    category?: string | string[];
+    sort?: string | string[];
+    page?: string | string[];
+  }>;
+}) {
   await connection();
-  const [categories, products] = await Promise.all([
+  const params = await searchParams;
+  const [categories] = await Promise.all([
     db.orm.public.Category.orderBy((category) => category.name.asc()).all(),
-    db.orm.public.Product.orderBy((product) => product.createdAt.desc())
-      .limit(48)
-      .all(),
   ]);
+  const query = getSearchParam(params.q);
+  const selectedCategorySlug = getSearchParam(params.category);
+  const selectedCategory = categories.find(
+    (category) => category.slug === selectedCategorySlug,
+  );
+  const sort = getCatalogSort(params.sort);
+  const result = await getCatalogPage({
+    categoryId: selectedCategory?.id,
+    query,
+    page: getCatalogPageNumber(params.page),
+    sort,
+  });
+  const { products } = result;
   const visibleCategories: HomeCategory[] = categories.length
     ? categories
     : fallbackCategories;
@@ -56,13 +94,21 @@ async function ShopContent() {
           <p className="text-sm font-bold text-emerald-700">انتخاب مطمئن شما</p>
           <h1 className="mt-1 text-2xl font-black text-stone-950">فروشگاه</h1>
           <p className="mt-2 text-sm text-stone-500">
-            محصولات را بر اساس دسته‌بندی پیدا کنید.
+            محصولات را جستجو و بر اساس دسته‌بندی مرتب کنید.
           </p>
         </div>
         <span className="text-sm text-stone-500">
-          {products.length.toLocaleString('fa-IR')} محصول
+          {result.total.toLocaleString('fa-IR')} محصول
         </span>
       </header>
+
+      <CatalogFilters
+        action="/shop"
+        query={query}
+        sort={sort}
+        categories={visibleCategories}
+        selectedCategory={selectedCategory?.slug}
+      />
 
       <nav
         aria-label="فیلتر دسته‌بندی محصولات"
@@ -91,11 +137,14 @@ async function ShopContent() {
             <PackageSearch aria-hidden="true" className="size-7" />
           </span>
           <h2 className="mt-4 text-lg font-black text-stone-900">
-            محصولات فروشگاه به‌زودی اضافه می‌شوند
+            {query || selectedCategory
+              ? 'محصولی با این فیلترها پیدا نشد'
+              : 'محصولات فروشگاه به‌زودی اضافه می‌شوند'}
           </h2>
           <p className="mt-2 max-w-md text-sm leading-7 text-stone-500">
-            هنوز محصولی در کاتالوگ ثبت نشده است. برای راهنمایی خرید یا اطلاع از
-            موجودی جدید با ما در ارتباط باشید.
+            {query || selectedCategory
+              ? 'عبارت جستجو یا دسته‌بندی را تغییر دهید و دوباره امتحان کنید.'
+              : 'هنوز محصولی در کاتالوگ ثبت نشده است. برای راهنمایی خرید یا اطلاع از موجودی جدید با ما در ارتباط باشید.'}
           </p>
           <Link
             href="/contact"
@@ -106,6 +155,15 @@ async function ShopContent() {
           </Link>
         </div>
       )}
+
+      <CatalogPagination
+        action="/shop"
+        page={result.page}
+        pageCount={result.pageCount}
+        query={query}
+        category={selectedCategory?.slug}
+        sort={sort}
+      />
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils';
+
 export default function Logo({
   className = 'h-10 w-auto',
 }: {
@@ -6,8 +8,10 @@ export default function Logo({
   return (
     <svg
       viewBox="0 0 120 120"
-      className={className}
+      className={cn('text-gray-900 dark:text-gray-100', className)}
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Shop Horny"
     >
       <defs>
         <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -48,7 +52,7 @@ export default function Logo({
           fontFamily="'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif"
           fontWeight="900"
           fontSize="32"
-          fill="#111827"
+          fill="currentColor"
           letterSpacing="-1"
         >
           Shop
@@ -62,7 +66,7 @@ export default function Logo({
           fontFamily="'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif"
           fontWeight="300"
           fontSize="22"
-          fill="#111827"
+          fill="currentColor"
           letterSpacing="2"
         >
           Horny

@@ -18,6 +18,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 // Make sure this path is correct for your project structure
 import Logo from '@/components/Logo';
+import ThemeToggle from '@/components/theme/ThemeToggle';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -73,6 +74,12 @@ export default function Header() {
               </SheetHeader>
 
               <nav className="flex flex-col p-4 gap-2 overflow-y-auto">
+                <Link
+                  href="/shop"
+                  className="px-4 py-3 rounded-xl text-base font-bold text-emerald-800 hover:bg-emerald-50 transition-colors"
+                >
+                  همه محصولات فروشگاه
+                </Link>
                 <Link
                   href="/category/dildo"
                   className="px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-[#8bc34a]/10 hover:text-[#7cb342] transition-colors"
@@ -133,6 +140,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-4">
+          <ThemeToggle />
           <Button
             variant="ghost"
             className="hidden sm:flex gap-2 text-gray-600 hover:text-rose-500"

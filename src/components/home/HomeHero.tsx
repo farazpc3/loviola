@@ -1,17 +1,18 @@
 import Link from 'next/link';
 import {
   ArrowLeft,
-  Headphones,
+  Banknote,
   LockKeyhole,
   PackageCheck,
+  Send,
   ShoppingBag,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const assurances = [
-  { icon: LockKeyhole, label: 'بسته‌بندی محرمانه' },
-  { icon: Headphones, label: 'پشتیبانی ۲۴/۷' },
-  { icon: PackageCheck, label: 'پرداخت در محل تهران' },
+  { icon: Send, label: 'ثبت سفارش فقط در تلگرام' },
+  { icon: Banknote, label: 'بدون پیش‌پرداخت؛ پرداخت هنگام تحویل' },
+  { icon: PackageCheck, label: 'بررسی کالا پیش از پرداخت' },
 ];
 
 export default function HomeHero() {
@@ -39,8 +40,8 @@ export default function HomeHero() {
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-7 text-emerald-50/75 sm:text-base">
-            محصولات موردنظرتان را با حریم خصوصی کامل، بسته‌بندی محرمانه و
-            پشتیبانی همراه انتخاب کنید.
+            محصول را در نشانی خود تحویل بگیرید، پیش از پرداخت بررسی و آزمایش
+            کنید؛ ثبت سفارش فقط از طریق پشتیبانی تلگرام انجام می‌شود.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -96,12 +97,12 @@ export default function HomeHero() {
             </span>
           </div>
           <div className="absolute right-0 top-[15%] rounded-2xl border border-white/15 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-md sm:right-2">
-            <p className="text-[11px] text-emerald-50/70">ارسال</p>
-            <p className="mt-1 text-sm font-bold">محرمانه و مطمئن</p>
+            <p className="text-[11px] text-emerald-50/70">پرداخت</p>
+            <p className="mt-1 text-sm font-bold">پس از تحویل کالا</p>
           </div>
           <div className="absolute bottom-[12%] left-0 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-md sm:left-2">
-            <p className="text-[11px] text-emerald-50/70">در کنار شما</p>
-            <p className="mt-1 text-sm font-bold">پشتیبانی ۲۴/۷</p>
+            <p className="text-[11px] text-emerald-50/70">ثبت سفارش</p>
+            <p className="mt-1 text-sm font-bold">فقط در تلگرام</p>
           </div>
         </div>
       </div>

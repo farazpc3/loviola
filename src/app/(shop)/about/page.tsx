@@ -1,5 +1,13 @@
 import Link from 'next/link';
 import { LockKeyhole, MessageCircle, PackageCheck } from 'lucide-react';
+import { createPageMetadata } from '@/lib/site';
+
+export const metadata = createPageMetadata({
+  title: 'درباره شاپ هورنی',
+  description:
+    'با فروشگاه فارسی شاپ هورنی و نحوه انتخاب، هماهنگی سفارش در تلگرام و پرداخت هنگام تحویل آشنا شوید.',
+  path: '/about',
+});
 
 const values = [
   {
@@ -12,7 +20,7 @@ const values = [
     icon: PackageCheck,
     title: 'اطلاعات روشن',
     description:
-      'موجودی، هزینه ارسال و روش پرداخت باید پیش از نهایی کردن خرید با پشتیبانی تأیید شود.',
+      'موجودی و هزینه ارسال را پیش از سفارش تأیید کنید؛ پرداخت پس از تحویل و بررسی کالا انجام می‌شود.',
   },
   {
     icon: MessageCircle,
@@ -51,8 +59,9 @@ export default function AboutPage() {
       </div>
 
       <p className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
-        سفارش و پرداخت آنلاین در این نسخه فعال نیست. قیمت و موجودی نهایی، روش
-        پرداخت و هزینه ارسال را پیش از هر خرید با پشتیبانی هماهنگ کنید.
+        سفارش فقط از طریق پشتیبانی تلگرام ثبت می‌شود و این سایت پرداخت یا ثبت
+        نهایی سفارش ندارد. پیش‌پرداخت لازم نیست؛ کالا را هنگام تحویل در نشانی
+        خود دریافت و پیش از پرداخت بررسی و آزمایش کنید.
       </p>
 
       <Link

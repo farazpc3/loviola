@@ -37,6 +37,8 @@ export default function CheckoutPageContent() {
     );
   }
 
+  const allPricesKnown = items.every(({ product }) => product.price > 0);
+
   return (
     <section className="mx-auto w-full max-w-3xl space-y-6 pb-10">
       <header>
@@ -74,7 +76,9 @@ export default function CheckoutPageContent() {
                 </span>
               </span>
               <span className="shrink-0 font-bold text-stone-900">
-                {formatToman(product.price * quantity)}
+                {product.price > 0
+                  ? formatToman(product.price * quantity)
+                  : 'قیمت در تلگرام تأیید می‌شود'}
               </span>
             </li>
           ))}
@@ -83,19 +87,22 @@ export default function CheckoutPageContent() {
         <div className="mt-4 flex items-center justify-between gap-4">
           <span className="font-bold text-stone-700">جمع محصولات</span>
           <span className="text-lg font-black text-emerald-900">
-            {formatToman(subtotal)}
+            {allPricesKnown
+              ? formatToman(subtotal)
+              : 'پس از تأیید قیمت در تلگرام'}
           </span>
         </div>
 
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4">
           <div className="flex items-center gap-2 font-bold text-amber-950">
             <LockKeyhole aria-hidden="true" className="size-4" />
-            ثبت نهایی سفارش آنلاین فعال نیست
+            ثبت سفارش فقط از طریق پشتیبانی تلگرام
           </div>
           <p className="mt-2 text-sm leading-7 text-amber-900/80">
-            برای استعلام موجودی، هزینه ارسال و هماهنگی روش پرداخت، از کانال
-            تلگرام فروشگاه راهنمای ثبت سفارش را دریافت کنید. مبلغ ارسال در جمع
-            بالا محاسبه نشده است.
+            این سایت سفارش یا پرداختی ثبت نمی‌کند و سبد خرید فقط برای نگهداری
+            انتخاب‌های شماست. از طریق پشتیبانی تلگرام سفارش را هماهنگ کنید؛
+            پیش‌پرداخت لازم نیست و می‌توانید کالا را هنگام تحویل، پیش از پرداخت
+            بررسی و آزمایش کنید. هزینه ارسال در جمع بالا محاسبه نشده است.
           </p>
         </div>
 
@@ -106,7 +113,7 @@ export default function CheckoutPageContent() {
           }
         >
           <Send aria-hidden="true" className="size-4" />
-          رفتن به کانال تلگرام و هماهنگی سفارش
+          ورود به تلگرام و ثبت سفارش از پشتیبانی
         </Button>
         <Link
           href="/cart"

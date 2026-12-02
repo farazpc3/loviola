@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "catalog": "node scripts\\catalog.mjs",
+    "catalog:import": "node scripts\\import-telegram-catalog.mjs",
     "contract:emit": "prisma contract emit",
     "vercel-build": "prisma contract emit && prisma db migrate && next build",
     "postinstall": "prisma contract emit"
@@ -20,6 +21,7 @@
     "dotenv": "^18.0.10",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
+    "next-themes": "^0.4.6",
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -34,7 +36,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "parse5": "^8.1.1",
     "prisma": "8.0.0-rc.36",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

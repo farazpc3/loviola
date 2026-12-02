@@ -7,6 +7,17 @@ import HomeHero from '@/components/home/HomeHero';
 import ProductSection from '@/components/home/ProductSection';
 import StoreMarquee from '@/components/home/StoreMarquee';
 import { db } from '@/prisma/db';
+import { createPageMetadata } from '@/lib/site';
+
+const CATEGORY_RAIL_SLUGS = ['dildo', 'vibrator', 'butt-plug', 'bdsm'] as const;
+const CATEGORY_RAIL_SIZE = 15;
+
+export const metadata = createPageMetadata({
+  title: 'فروشگاه محصولات بزرگسالان',
+  description:
+    'کاتالوگ محصولات بزرگسالان شاپ هورنی را ببینید. ثبت سفارش فقط از طریق پشتیبانی تلگرام است؛ پرداخت هنگام تحویل و پس از بررسی کالا انجام می‌شود.',
+  path: '/',
+});
 
 export default function Homepage() {
   return (
@@ -19,36 +30,47 @@ export default function Homepage() {
 async function HomepageContent() {
   await connection();
 
-  const [categories, products] = await Promise.all([
-    db.orm.public.Category.orderBy((category) => category.createdAt.asc())
-      .limit(8)
-      .all(),
+  const [categories, latestProducts] = await Promise.all([
+    db.orm.public.Category.orderBy((category) => category.createdAt.asc()).all(),
     db.orm.public.Product.include('category')
       .orderBy((product) => product.createdAt.desc())
       .limit(24)
       .all(),
   ]);
 
-  const latestProducts = products;
   const bestsellers = latestProducts.filter((product) => product.isBestseller);
 
-  const categorySections = categories
-    .map((category) => ({
-      category,
-      products: latestProducts.filter(
-        (product) => product.category.slug === category.slug,
-      ),
-    }))
-    .filter(({ products: categoryProducts }) => categoryProducts.length > 0);
+  const categorySections = (
+    await Promise.all(
+      CATEGORY_RAIL_SLUGS.map(async (slug) => {
+        const category = categories.find((item) => item.slug === slug);
+        if (!category) return undefined;
+
+        const products = await db.orm.public.Product.where({
+          categoryId: category.id,
+        })
+          .include('category')
+          .orderBy((product) => product.createdAt.desc())
+          .limit(CATEGORY_RAIL_SIZE)
+          .all();
+
+        return { category, products };
+      }),
+    )
+  ).filter(
+    (section): section is NonNullable<typeof section> =>
+      section !== undefined && section.products.length > 0,
+  );
 
   return (
     <div className="space-y-10 bg-[#FAF9F6] pb-8">
       <HomeHero />
-      <HomeCategories categories={categories} />
+      <HomeCategories categories={categories.slice(0, 8)} />
       <StoreMarquee />
 
       {bestsellers.length > 0 && (
         <ProductSection
+          id="bestsellers"
           title="محبوب‌ترین محصولات"
           href="/shop"
           products={bestsellers.slice(0, 6)}
@@ -58,9 +80,10 @@ async function HomepageContent() {
       {categorySections.map(({ category, products: categoryProducts }) => (
         <ProductSection
           key={category.id}
+          id={category.slug}
           title={category.name}
           href={`/category/${category.slug}`}
-          products={categoryProducts.slice(0, 6)}
+          products={categoryProducts}
         />
       ))}
 

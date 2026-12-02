@@ -213,6 +213,51 @@ async function addProduct() {
   console.log(`محصول «${product.name}» با نشانی ${product.slug} ثبت شد.`);
 }
 
+async function editProductPrice() {
+  const products = await db.orm.public.Product.include('category')
+    .orderBy((product) => product.createdAt.desc())
+    .limit(100)
+    .all();
+
+  if (products.length === 0) {
+    console.log('هنوز محصولی برای ویرایش قیمت ثبت نشده است.');
+    return;
+  }
+
+  console.log('\nمحصولات:');
+  products.forEach((product, index) => {
+    const price =
+      product.price > 0
+        ? `${product.price.toLocaleString('fa-IR')} تومان`
+        : 'قیمت نیازمند تأیید';
+    console.log(`${index + 1}. ${product.name} | ${price}`);
+  });
+
+  const rawIndex = normalizeDigits(
+    await requiredAnswer('شماره محصول: '),
+  );
+  const index = Number(rawIndex) - 1;
+  if (!Number.isInteger(index) || index < 0 || index >= products.length) {
+    throw new Error('شماره محصول معتبر نیست.');
+  }
+
+  const rawPrice = normalizeDigits(
+    await requiredAnswer('قیمت فروش نهایی به تومان: '),
+  ).replace(/[٬,،\s]/g, '');
+  const price = Number(rawPrice);
+  if (
+    !Number.isSafeInteger(price) ||
+    price <= 0 ||
+    price > 2_147_483_647
+  ) {
+    throw new Error('قیمت باید عدد صحیح مثبت و حداکثر ۲٬۱۴۷٬۴۸۳٬۶۴۷ باشد.');
+  }
+
+  const product = products[index];
+  await db.orm.public.Product.where({ id: product.id }).update({ price });
+  console.log(`قیمت «${product.name}» به‌روزرسانی شد.`);
+}
+
 async function showProducts() {
   const products = await db.orm.public.Product.include('category')
     .orderBy((product) => product.createdAt.desc())
@@ -227,7 +272,7 @@ async function showProducts() {
   console.log('\nمحصولات اخیر:');
   for (const product of products) {
     console.log(
-      `- ${product.name} | ${product.category.name} | ${product.price.toLocaleString('fa-IR')} تومان | /product/${product.slug}`,
+      `- ${product.name} | ${product.category.name} | ${product.price > 0 ? `${product.price.toLocaleString('fa-IR')} تومان` : 'قیمت نیازمند تأیید'} | /product/${product.slug}`,
     );
   }
 }
@@ -238,6 +283,7 @@ async function main() {
     console.log('1. افزودن محصول');
     console.log('2. افزودن دسته‌بندی');
     console.log('3. نمایش محصولات اخیر');
+    console.log('4. ویرایش قیمت فروش محصول');
     console.log('0. خروج');
 
     const response = await ask('انتخاب شما: ');
@@ -247,6 +293,7 @@ async function main() {
     if (choice === '1') await addProduct();
     else if (choice === '2') await addCategory();
     else if (choice === '3') await showProducts();
+    else if (choice === '4') await editProductPrice();
     else console.log('گزینه معتبر نیست.');
   }
 }

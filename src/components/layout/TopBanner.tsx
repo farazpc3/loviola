@@ -28,9 +28,9 @@ export default function TopBanner() {
         href={TELEGRAM_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm sm:text-base font-bold tracking-wide hover:text-gray-200 transition-colors z-10"
+        className="text-center text-xs font-bold tracking-wide transition-colors hover:text-gray-200 sm:text-sm z-10"
       >
-        کانال تلگرام محصولات
+        ثبت سفارش فقط در تلگرام · پرداخت پس از تحویل و بررسی
       </a>
     </div>
   );
