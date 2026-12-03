@@ -1,6 +1,11 @@
-import { Send } from 'lucide-react';
+import { Send, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
-import { BRAND_NAME, BRAND_NAME_FA, TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import {
+  BRAND_NAME,
+  BRAND_NAME_FA,
+  TELEGRAM_CHANNEL_URL,
+  TELEGRAM_SUPPORT_URL,
+} from '@/lib/brand';
 
 export default function Footer() {
   return (
@@ -68,7 +73,7 @@ export default function Footer() {
               راهنمای خرید و پشتیبانی
             </h3>
             <a
-              href={TELEGRAM_CHANNEL_URL}
+              href={TELEGRAM_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0088cc] hover:bg-[#0077b3] text-white px-8 py-3 text-sm font-bold transition-colors w-full sm:w-auto shadow-sm"
@@ -79,6 +84,15 @@ export default function Footer() {
             <p className="text-xs text-gray-400 mt-2 text-left md:text-right">
               برای نهایی‌کردن سفارش، در تلگرام با پشتیبانی هماهنگ کنید.
             </p>
+            <a
+              href={TELEGRAM_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800 transition hover:text-emerald-950"
+            >
+              <ShoppingBag aria-hidden="true" className="size-4" />
+              مشاهده محصولات در کانال تلگرام
+            </a>
           </div>
         </div>
       </div>

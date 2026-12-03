@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 
 type FeatureNoticeProps = {
   eyebrow: string;
@@ -19,7 +19,7 @@ export default function FeatureNotice({
   description,
   primaryHref = '/shop',
   primaryLabel = 'رفتن به فروشگاه',
-  secondaryHref = TELEGRAM_CHANNEL_URL,
+  secondaryHref = TELEGRAM_SUPPORT_URL,
   secondaryLabel = 'ارتباط با پشتیبانی',
 }: FeatureNoticeProps) {
   return (

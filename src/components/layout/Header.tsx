@@ -149,7 +149,7 @@ export default function Header() {
             <Heart className="h-5 w-5" />
             <span className="font-medium">علاقه مندی</span>
           </Button>
-          <div className="h-6 w-px bg-gray-200 hidden sm:block"></div>
+          {/* <div className="h-6 w-px bg-gray-200 hidden sm:block"></div>
           <Button
             variant="ghost"
             className="gap-2 text-gray-600 hover:text-rose-500"
@@ -164,7 +164,7 @@ export default function Header() {
               )}
             </span>
             <span className="font-medium hidden sm:inline">سبد خرید</span>
-          </Button>
+          </Button> */}
         </div>
       </div>
 

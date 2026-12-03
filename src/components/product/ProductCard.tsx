@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import AddToCartButton from '@/components/cart/AddToCartButton';
+import TelegramOrderButton from '@/components/cart/TelegramOrderButton';
 import WishlistButton from '@/components/cart/WishlistButton';
+import { isExternalImageUrl } from '@/lib/image';
 import { formatToman } from '@/lib/money';
 
 export type ProductCardData = {
@@ -29,7 +30,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
             src={product.image}
             alt={product.name}
             fill
-            unoptimized
+            unoptimized={isExternalImageUrl(product.image)}
             sizes="(min-width: 1280px) 18vw, (min-width: 640px) 30vw, 46vw"
             className="object-cover transition duration-500 group-hover:scale-105"
           />
@@ -62,8 +63,7 @@ export default function ProductCard({ product }: { product: ProductCardData }) {
         </div>
       </Link>
       <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
-        <AddToCartButton
-          product={product}
+        <TelegramOrderButton
           className="h-9 w-full rounded-full bg-emerald-800 text-xs font-bold hover:bg-emerald-900"
         />
       </div>

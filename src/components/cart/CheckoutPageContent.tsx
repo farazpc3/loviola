@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, LockKeyhole, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/components/cart/CartProvider';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 import { formatToman } from '@/lib/money';
 
 export default function CheckoutPageContent() {
@@ -109,7 +109,7 @@ export default function CheckoutPageContent() {
         <Button
           className="mt-5 h-11 w-full rounded-full bg-[#1688c9] font-bold text-white hover:bg-[#0877b8]"
           render={
-            <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noreferrer" />
+            <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noreferrer" />
           }
         >
           <Send aria-hidden="true" className="size-4" />

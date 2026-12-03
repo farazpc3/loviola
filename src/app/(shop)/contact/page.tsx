@@ -1,12 +1,18 @@
 import Link from 'next/link';
-import { ArrowLeft, Headphones, Send, ShieldCheck } from 'lucide-react';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import {
+  ArrowLeft,
+  Headphones,
+  Send,
+  ShieldCheck,
+  ShoppingBag,
+} from 'lucide-react';
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
   title: 'تماس و پشتیبانی',
   description:
-    'برای راهنمایی و ثبت سفارش از طریق پشتیبانی تلگرام شاپ هورنی با ما در ارتباط باشید.',
+    'محصولات را در کانال تلگرام شاپ هورنی ببینید و برای پرسش یا ثبت سفارش با پشتیبانی در ارتباط باشید.',
   path: '/contact',
 });
 
@@ -28,21 +34,32 @@ export default function ContactPage() {
           ثبت سفارش فقط از طریق پشتیبانی تلگرام
         </h2>
         <p className="mt-2 text-sm leading-7 text-stone-600">
-          برای ثبت سفارش، موجودی و هماهنگی ارسال از طریق تلگرام با پشتیبانی
-          در ارتباط باشید. پیش‌پرداخت لازم نیست؛ کالا را در محل تحویل بگیرید و
-          پیش از پرداخت بررسی و آزمایش کنید. اطلاعات حساس را در پیام عمومی
-          کانال منتشر نکنید.
+          محصولات را می‌توانید در کانال تلگرام شاپ هورنی ببینید؛ برای پرسش درباره
+          موجودی، هماهنگی ارسال و ثبت سفارش مستقیماً به پشتیبانی پیام دهید.
+          پیش‌پرداخت لازم نیست؛ کالا را در محل تحویل بگیرید و پیش از پرداخت
+          بررسی و آزمایش کنید. اطلاعات سفارش را در کانال عمومی منتشر نکنید.
         </p>
 
-        <a
-          href={TELEGRAM_CHANNEL_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1688c9] px-5 text-sm font-bold text-white transition hover:bg-[#0877b8] sm:w-auto"
-        >
-          <Send aria-hidden="true" className="size-4" />
-          ورود به تلگرام و ارتباط با پشتیبانی
-        </a>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={TELEGRAM_SUPPORT_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1688c9] px-5 text-sm font-bold text-white transition hover:bg-[#0877b8] sm:w-auto"
+          >
+            <Send aria-hidden="true" className="size-4" />
+            پیام به پشتیبانی و ثبت سفارش
+          </a>
+          <a
+            href={TELEGRAM_CHANNEL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200 px-5 text-sm font-bold text-stone-700 transition hover:border-emerald-300 hover:bg-emerald-50 sm:w-auto"
+          >
+            <ShoppingBag aria-hidden="true" className="size-4" />
+            مشاهده محصولات در کانال
+          </a>
+        </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">

@@ -31,17 +31,34 @@ export default function ShopPage({
   searchParams,
 }: PageProps<'/shop'>) {
   return (
-    <Suspense
-      fallback={
-        <div
-          aria-label="در حال بارگذاری فروشگاه"
-          aria-busy="true"
-          className="min-h-96 animate-pulse rounded-3xl bg-white"
-        />
-      }
-    >
-      <ShopContent searchParams={searchParams} />
-    </Suspense>
+    <div className="space-y-5 pb-10">
+      <header>
+        <p className="text-sm font-bold text-emerald-700">انتخاب مطمئن شما</p>
+        <h1 className="mt-1 text-2xl font-black text-stone-950">
+          فروشگاه محصولات
+        </h1>
+        <p className="mt-2 text-sm text-stone-500">
+          محصولات را جستجو و بر اساس دسته‌بندی مرتب کنید.
+        </p>
+      </header>
+      <h2
+        id="shop-results-heading"
+        className="text-lg font-bold text-stone-900"
+      >
+        دسته‌بندی‌ها و محصولات
+      </h2>
+      <Suspense
+        fallback={
+          <div
+            aria-label="در حال بارگذاری فروشگاه"
+            aria-busy="true"
+            className="min-h-96 animate-pulse rounded-3xl bg-white"
+          />
+        }
+      >
+        <ShopContent searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }
 
@@ -88,19 +105,13 @@ async function ShopContent({
   });
 
   return (
-    <section className="space-y-6 pb-10">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-bold text-emerald-700">انتخاب مطمئن شما</p>
-          <h1 className="mt-1 text-2xl font-black text-stone-950">فروشگاه</h1>
-          <p className="mt-2 text-sm text-stone-500">
-            محصولات را جستجو و بر اساس دسته‌بندی مرتب کنید.
-          </p>
-        </div>
-        <span className="text-sm text-stone-500">
-          {result.total.toLocaleString('fa-IR')} محصول
-        </span>
-      </header>
+    <section
+      aria-labelledby="shop-results-heading"
+      className="space-y-6 pb-10"
+    >
+      <p className="text-sm text-stone-500">
+        {result.total.toLocaleString('fa-IR')} محصول
+      </p>
 
       <CatalogFilters
         action="/shop"

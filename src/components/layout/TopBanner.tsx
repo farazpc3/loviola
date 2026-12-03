@@ -30,7 +30,7 @@ export default function TopBanner() {
         rel="noopener noreferrer"
         className="text-center text-xs font-bold tracking-wide transition-colors hover:text-gray-200 sm:text-sm z-10"
       >
-        ثبت سفارش فقط در تلگرام · پرداخت پس از تحویل و بررسی
+        مشاهده محصولات در کانال تلگرام شاپ هورنی
       </a>
     </div>
   );

@@ -35,7 +35,7 @@ export default function HomeHero() {
           </span>
 
           <h1 className="mt-5 text-3xl font-black leading-[1.35] tracking-tight sm:text-4xl lg:text-5xl">
-            خریدی راحت،
+            فروشگاه محصولات بزرگسالان،
             <span className="text-rose-200"> با خیال آسوده</span>
           </h1>
 

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/components/cart/CartProvider';
+import { isExternalImageUrl } from '@/lib/image';
 import { formatToman } from '@/lib/money';
 
 export default function CartPageContent() {
@@ -88,7 +89,7 @@ export default function CartPageContent() {
                     src={product.image}
                     alt={product.name}
                     fill
-                    unoptimized
+                    unoptimized={isExternalImageUrl(product.image)}
                     sizes="112px"
                     className="object-cover"
                   />

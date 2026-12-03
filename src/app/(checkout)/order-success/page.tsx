@@ -1,5 +1,5 @@
 import FeatureNotice from '@/components/layout/FeatureNotice';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 
 export default function OrderSuccessPage() {
   return (
@@ -9,7 +9,7 @@ export default function OrderSuccessPage() {
       description="این صفحه تأیید سفارش یا پرداخت نیست. سفارش فقط با هماهنگی پشتیبانی تلگرام ثبت می‌شود؛ بازکردن تلگرام یا افزودن کالا به سبد به‌تنهایی سفارشی ایجاد نمی‌کند."
       primaryHref="/cart"
       primaryLabel="بازگشت به سبد خرید"
-      secondaryHref={TELEGRAM_CHANNEL_URL}
+      secondaryHref={TELEGRAM_SUPPORT_URL}
       secondaryLabel="ثبت سفارش از طریق پشتیبانی تلگرام"
     />
   );

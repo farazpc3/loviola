@@ -1,12 +1,12 @@
 'use client';
 
 import { Send } from 'lucide-react';
-import { TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 
 export default function FloatingContact() {
   return (
     <a
-      href={TELEGRAM_CHANNEL_URL}
+      href={TELEGRAM_SUPPORT_URL}
       target="_blank"
       rel="noreferrer"
       aria-label="ارتباط با پشتیبانی تلگرام شاپ هورنی"

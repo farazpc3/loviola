@@ -71,6 +71,11 @@ export function createPageMetadata({
             description,
           },
         }),
+    twitter: {
+      card: 'summary',
+      title: brandedTitle,
+      description,
+    },
     ...(robots ? { robots } : {}),
   };
 }

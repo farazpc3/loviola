@@ -13,7 +13,7 @@ import { ThemeProvider } from 'next-themes';
 
 const siteUrl = getSiteUrl();
 const siteDescription =
-  'کاتالوگ فارسی محصولات بزرگسالان شاپ هورنی؛ انتخاب و بررسی محصولات با بسته‌بندی محرمانه و ثبت سفارش از طریق پشتیبانی تلگرام.';
+  'محصولات شاپ هورنی را در سایت یا کانال تلگرام ببینید؛ برای پرسش و ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.';
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: siteUrl } : {}),
@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fa_IR',
     siteName: BRAND_NAME,
+    title: `${BRAND_NAME} | فروشگاه محصولات بزرگسالان`,
+    description: siteDescription,
+  },
+  twitter: {
+    card: 'summary',
     title: `${BRAND_NAME} | فروشگاه محصولات بزرگسالان`,
     description: siteDescription,
   },

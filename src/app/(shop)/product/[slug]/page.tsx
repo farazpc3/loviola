@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { cache, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -11,19 +11,20 @@ import {
 import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import AddToCartButton from '@/components/cart/AddToCartButton';
+import TelegramOrderButton from '@/components/cart/TelegramOrderButton';
 import ProductCard, {
   type ProductCardData,
 } from '@/components/product/ProductCard';
 import { db } from '@/prisma/db';
-import { BRAND_NAME, TELEGRAM_CHANNEL_URL } from '@/lib/brand';
+import { BRAND_NAME, TELEGRAM_SUPPORT_URL } from '@/lib/brand';
+import { isExternalImageUrl } from '@/lib/image';
 import { formatToman } from '@/lib/money';
 import { createPageMetadata } from '@/lib/site';
 
-async function getProductBySlug(slug: string) {
+const getProductBySlug = cache(async (slug: string) => {
   await connection();
   return db.orm.public.Product.where({ slug }).first();
-}
+});
 
 function decodeProductSlug(slug: string) {
   try {
@@ -91,10 +92,6 @@ async function ProductContent({
       .all(),
   ]);
 
-  const cardProduct: ProductCardData = {
-    ...product,
-    category: category ? { name: category.name } : undefined,
-  };
   const relatedCards: ProductCardData[] = relatedProducts
     .filter((item) => item.id !== product.id)
     .map((item) => ({
@@ -139,8 +136,8 @@ async function ProductContent({
             src={product.image}
             alt={product.name}
             fill
-            priority
-            unoptimized
+            preload
+            unoptimized={isExternalImageUrl(product.image)}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-contain p-4 sm:p-8"
           />
@@ -192,12 +189,11 @@ async function ProductContent({
             </li>
           </ul>
 
-          <AddToCartButton
-            product={cardProduct}
+          <TelegramOrderButton
             className="mt-7 h-12 w-full rounded-full bg-emerald-800 text-base font-bold hover:bg-emerald-900"
           />
           <a
-            href={TELEGRAM_CHANNEL_URL}
+            href={TELEGRAM_SUPPORT_URL}
             target="_blank"
             rel="noreferrer"
             className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-stone-200 text-sm font-bold text-stone-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800"

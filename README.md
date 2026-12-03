@@ -55,7 +55,7 @@ ignored `data/telegram-export` folder.
 
 ## Storefront behavior
 
-The catalog, categories, search, and product pages read from the configured database. The cart and wishlist are stored in the visitor's browser. Orders are placed only through Telegram customer support; adding items to the cart does not submit an order. Customers do not pay in advance: they receive the product at their address and can inspect and test it before paying. Delivery details are confirmed with support.
+The catalog, categories, search, and product pages read from the configured database. The cart and wishlist are stored in the visitor's browser. Orders and availability questions go to customer support at `https://t.me/hscustomersupport`; the product channel at `https://t.me/shophorny` is for browsing items. Adding items to the cart does not submit an order. Customers do not pay in advance: they receive the product at their address and can inspect and test it before paying. Delivery details are confirmed with support.
 
 The header theme button switches between light and dark mode. The selection is
 saved in the browser, and new visitors initially follow their system preference.
