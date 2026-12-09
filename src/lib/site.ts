@@ -38,14 +38,19 @@ export function createPageMetadata({
   description,
   path,
   robots,
+  image,
 }: {
   title: string;
   description: string;
   path?: string;
   robots?: Metadata['robots'];
+  image?: string;
 }): Metadata {
   const brandedTitle = `${title} | ${BRAND_NAME}`;
   const canonicalUrl = path ? absoluteSiteUrl(path) : undefined;
+  const imageUrl = image?.startsWith('/')
+    ? absoluteSiteUrl(image)
+    : image;
 
   return {
     title: { absolute: brandedTitle },
@@ -60,6 +65,7 @@ export function createPageMetadata({
             title: brandedTitle,
             description,
             url: canonicalUrl,
+            ...(imageUrl ? { images: [{ url: imageUrl, alt: title }] } : {}),
           },
         }
       : {
@@ -69,12 +75,14 @@ export function createPageMetadata({
             siteName: BRAND_NAME,
             title: brandedTitle,
             description,
+            ...(imageUrl ? { images: [{ url: imageUrl, alt: title }] } : {}),
           },
         }),
     twitter: {
-      card: 'summary',
+      card: imageUrl ? 'summary_large_image' : 'summary',
       title: brandedTitle,
       description,
+      ...(imageUrl ? { images: [{ url: imageUrl, alt: title }] } : {}),
     },
     ...(robots ? { robots } : {}),
   };

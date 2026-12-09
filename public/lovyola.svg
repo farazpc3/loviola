@@ -25,11 +25,9 @@
 
   <!-- Text Group -->
   <g filter="url(#shadow)">
-    <!-- "Shop" Text -->
-    <text x="40" y="95" font-family="'Montserrat', 'Segoe UI', sans-serif" font-weight="800" font-size="64" fill="#2D2D2D" letter-spacing="-1">Shop</text>
+    <!-- Lovyola wordmark -->
+    <text x="24" y="95" font-family="'Montserrat', 'Segoe UI', sans-serif" font-weight="800" font-size="52" fill="#2D2D2D" letter-spacing="-1">Lovyola</text>
     
-    <!-- "Horny" Text -->
-    <text x="215" y="95" font-family="'Montserrat', 'Segoe UI', sans-serif" font-weight="300" font-size="64" fill="#2D2D2D" letter-spacing="1">Horny</text>
   </g>
 
   <!-- The Iconic Shape (Improved) -->

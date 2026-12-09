@@ -116,7 +116,7 @@ export default function ProductCarousel({
         aria-label={`محصولات ${title}`}
         aria-roledescription="carousel"
         tabIndex={0}
-        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:gap-4 sm:px-6 lg:-mx-8 lg:px-8"
+        className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
       >
         {children}
       </div>

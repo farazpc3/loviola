@@ -11,7 +11,7 @@ export default function Logo({
       className={cn('text-gray-900 dark:text-gray-100', className)}
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Shop Horny"
+      aria-label="Lovyola"
     >
       <defs>
         <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -44,32 +44,31 @@ export default function Logo({
         Stacked vertically and centered inside the polygon.
       */}
       <g>
-        {/* "Shop" - Bold & Dominant */}
+        {/* Latin brand name */}
         <text
           x="60"
-          y="55"
+          y="54"
           textAnchor="middle"
           fontFamily="'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif"
           fontWeight="900"
-          fontSize="32"
+          fontSize="22"
           fill="currentColor"
-          letterSpacing="-1"
+          letterSpacing="-0.5"
         >
-          Shop
+          Lovyola
         </text>
 
-        {/* "Horny" - Light & Elegant */}
+        {/* Persian brand name */}
         <text
           x="60"
           y="80"
           textAnchor="middle"
-          fontFamily="'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif"
-          fontWeight="300"
-          fontSize="22"
+          fontFamily="Vazirmatn, sans-serif"
+          fontWeight="700"
+          fontSize="16"
           fill="currentColor"
-          letterSpacing="2"
         >
-          Horny
+          لاویولا
         </text>
       </g>
 

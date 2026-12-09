@@ -1,4 +1,4 @@
-# Shop Horny
+# Lovyola
 
 A Persian, RTL storefront built with Next.js, shadcn/ui, and Prisma ORM 8 for PostgreSQL.
 
@@ -55,7 +55,20 @@ ignored `data/telegram-export` folder.
 
 ## Storefront behavior
 
-The catalog, categories, search, and product pages read from the configured database. The cart and wishlist are stored in the visitor's browser. Orders and availability questions go to customer support at `https://t.me/hscustomersupport`; the product channel at `https://t.me/shophorny` is for browsing items. Adding items to the cart does not submit an order. Customers do not pay in advance: they receive the product at their address and can inspect and test it before paying. Delivery details are confirmed with support.
+The catalog, categories, search, and product pages read from the configured database. The cart and wishlist are stored in the visitor's browser. Orders and availability questions go to customer support at `https://t.me/hscustomersupport`; the storefront links to the product channel for browsing items. Adding items to the cart does not submit an order. Customers do not pay in advance: they receive the product at their address and can inspect and test it before paying. Delivery details are confirmed with support.
 
 The header theme button switches between light and dark mode. The selection is
 saved in the browser, and new visitors initially follow their system preference.
+
+## Search and privacy
+
+Set `SITE_URL` to the public origin so canonical links, the sitemap, and local
+product images in social previews use public absolute URLs. Product pages emit
+basic product structured data; they do not claim a price or availability
+because those must be confirmed with support. Search engines do not guarantee
+rich results.
+
+Responses include framing and content-type protections and a `no-referrer`
+policy, so outbound links do not disclose the visitor's current page to other
+sites. Review these headers before embedding the storefront in another site or
+adding features that require browser permissions.

@@ -28,7 +28,7 @@ const websiteJsonLd = siteUrl
 export const metadata = createPageMetadata({
   title: 'فروشگاه محصولات بزرگسالان',
   description:
-    'کاتالوگ محصولات بزرگسالان شاپ هورنی را ببینید. ثبت سفارش فقط از طریق پشتیبانی تلگرام است؛ پرداخت هنگام تحویل و پس از بررسی کالا انجام می‌شود.',
+    'کاتالوگ محصولات بزرگسالان لاویولا را ببینید. ثبت سفارش فقط از طریق پشتیبانی تلگرام است؛ پرداخت هنگام تحویل و پس از بررسی کالا انجام می‌شود.',
   path: '/',
 });
 
@@ -43,10 +43,11 @@ export default function Homepage() {
       )}
       <div className="space-y-10 bg-[#FAF9F6] pb-8">
         <HomeHero />
-        <HomeBuyingGuide />
         <Suspense fallback={<HomepageFallback />}>
           <HomepageContent />
         </Suspense>
+        <HomeBuyingGuide />
+        <HomepageShareLinks />
       </div>
     </>
   );
@@ -162,10 +163,11 @@ function HomeBuyingGuide() {
           راهنمای انتخاب و سفارش محصولات
         </h2>
         <p className="mt-3 text-sm leading-7 text-stone-600">
-          برای انتخاب آگاهانه، ابتدا کاربرد و ترجیح خود را مشخص کنید و سپس
-          دسته‌بندی‌ها، تصاویر، نام و اطلاعات درج‌شده در صفحه هر محصول را
-          بخوانید. در شاپ هورنی می‌توانید محصولات بزرگسالان را آنلاین بررسی
-          کنید و پیش از تصمیم‌گیری برای پرسش درباره مشخصات، قیمت یا موجودی از
+          لاویولا، فروشگاه محصولات بزرگسالان، تلاش می‌کند اطلاعات روشن و مسیر
+          سفارش مشخصی در اختیار شما بگذارد تا بتوانید با خیال آسوده انتخاب
+          کنید. ابتدا کاربرد و ترجیح خود را مشخص کنید و سپس دسته‌بندی‌ها،
+          تصاویر، نام و اطلاعات درج‌شده در صفحه هر محصول را بخوانید. پیش از
+          تصمیم‌گیری نیز می‌توانید برای پرسش درباره مشخصات، قیمت یا موجودی از
           پشتیبانی راهنمایی بگیرید.
         </p>
       </header>
@@ -198,6 +200,21 @@ function HomeBuyingGuide() {
             بروید. دسته‌بندی مرتبط کمک می‌کند زودتر به گزینه‌های مناسب برسید.
             نام محصول و توضیحات موجود را با نیاز خود مقایسه کنید و اگر بین چند
             انتخاب مردد هستید، برای راهنمایی بیشتر با پشتیبانی تماس بگیرید.
+            برای مقایسه گزینه‌های بیشتر می‌توانید دسته‌های{' '}
+            <Link
+              href="/category/butt-plug"
+              className="font-semibold text-emerald-800 underline underline-offset-4"
+            >
+              محصولات باسن
+            </Link>{' '}
+            و{' '}
+            <Link
+              href="/category/bdsm"
+              className="font-semibold text-emerald-800 underline underline-offset-4"
+            >
+              لوازم بی‌دی‌اس‌ام
+            </Link>{' '}
+            را هم ببینید.
           </p>
         </article>
 
@@ -221,7 +238,7 @@ function HomeBuyingGuide() {
               href="/contact"
               className="font-semibold text-emerald-800 underline underline-offset-4"
             >
-              پشتیبانی شاپ هورنی
+              پشتیبانی لاویولا
             </Link>{' '}
             انجام می‌شود؛ دیدن محصول یا افزودن آن به سبد خرید به‌تنهایی سفارش
             نهایی نیست. نام کالا و تعداد موردنظر را برای هماهنگی ارسال اعلام
@@ -243,6 +260,119 @@ function HomeBuyingGuide() {
             را هم بخوانید.
           </p>
         </article>
+      </div>
+
+      <div className="space-y-5 border-t border-stone-100 pt-5">
+        <h3 className="text-base font-black text-stone-900">
+          نکاتی برای انتخاب و استفاده آگاهانه
+        </h3>
+        <div className="grid gap-5 text-sm leading-7 text-stone-600 md:grid-cols-2">
+          <article>
+            <h4 className="font-bold text-stone-900">
+              ویژگی‌ها و اندازه محصول
+            </h4>
+            <p className="mt-2">
+              پیش از انتخاب، توضیحات و تصاویر همان محصول را با دقت بررسی کنید؛
+              اندازه، شکل، روش استفاده و قابلیت‌های هر کالا می‌تواند متفاوت
+              باشد. اگر ویژگی مهمی در صفحه محصول مشخص نشده است، از روی عکس یا
+              نام کالا درباره آن نتیجه‌گیری نکنید و از پشتیبانی سؤال کنید.
+              انتخابی را در نظر بگیرید که با ترجیح و تجربه شما متناسب باشد و
+              برای بررسی یک گزینه، خود را به خرید فوری مجبور نکنید.
+            </p>
+          </article>
+
+          <article>
+            <h4 className="font-bold text-stone-900">
+              جنس، سازگاری و اطلاعات کالا
+            </h4>
+            <p className="mt-2">
+              جنس و مشخصات ساخت را فقط بر اساس اطلاعاتی که برای همان کالا
+              ارائه شده بسنجید. اگر حساسیت پوستی دارید یا درباره سازگاری مواد،
+              لوازم جانبی یا شیوه استفاده مطمئن نیستید، پیش از سفارش پرس‌وجو
+              کنید و دستورالعمل سازنده را بخوانید. ویژگی‌های درج‌نشده را
+              فرض‌شده در نظر نگیرید. پرسیدن درباره تفاوت دو محصول یا درخواست
+              توضیح بیشتر، راهی ساده برای کم‌کردن ابهام پیش از تصمیم‌گیری است.
+            </p>
+          </article>
+
+          <article>
+            <h4 className="font-bold text-stone-900">بهداشت و نگهداری</h4>
+            <p className="mt-2">
+              روش تمیزکردن و نگهداری را با راهنمای سازنده و جنس محصول هماهنگ
+              کنید؛ همه کالاها را نمی‌توان به یک شیوه شست یا ضدعفونی کرد.
+              محصول را پیش و پس از استفاده، مطابق دستورالعمل مربوط تمیز و در
+              جای خشک و جدا از وسایل دیگر نگهداری کنید. از شوینده یا وسیله‌ای
+              که سازنده توصیه نکرده استفاده نکنید و اگر سطح کالا آسیب دیده،
+              استفاده را متوقف کنید. در صورت بروز ناراحتی یا حساسیت، استفاده
+              را قطع کرده و در صورت نیاز با متخصص سلامت مشورت کنید.
+            </p>
+          </article>
+
+          <article>
+            <h4 className="font-bold text-stone-900">
+              هماهنگی سفارش و تحویل
+            </h4>
+            <p className="mt-2">
+              پیش از نهایی‌کردن سفارش، نام محصول، قیمت تأییدشده، موجودی، هزینه
+              ارسال و بازه تحویل را در گفت‌وگو با پشتیبانی هماهنگ کنید.
+              سفارش‌ها از طریق تلگرام ثبت می‌شوند و پرداخت هنگام تحویل و پس
+              از امکان بررسی کالا انجام می‌شود. برای حفظ حریم خصوصی، فقط
+              اطلاعات لازم برای ارسال را در اختیار پشتیبانی بگذارید و اگر
+              درباره بسته‌بندی یا روند تحویل پرسشی دارید، آن را پیش از ثبت
+              سفارش مطرح کنید.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomepageShareLinks() {
+  if (!siteUrl) return null;
+
+  const pageUrl = new URL('/', siteUrl).toString();
+  const shareText = 'راهنمای خرید محصولات در لاویولا';
+  const telegramShareUrl = new URL('https://t.me/share/url');
+  telegramShareUrl.searchParams.set('url', pageUrl);
+  telegramShareUrl.searchParams.set('text', shareText);
+
+  const whatsappShareUrl = new URL('https://wa.me/');
+  whatsappShareUrl.searchParams.set('text', `${shareText} ${pageUrl}`);
+
+  return (
+    <section
+      aria-labelledby="share-homepage-heading"
+      className="flex flex-col gap-3 rounded-3xl border border-stone-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-8"
+    >
+      <div>
+        <h2
+          id="share-homepage-heading"
+          className="font-black text-stone-900"
+        >
+          این راهنما را به اشتراک بگذارید
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-stone-600">
+          اگر این اطلاعات برایتان مفید بود، آن را برای دیگران بفرستید.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-3 text-sm font-bold">
+        <a
+          href={telegramShareUrl.toString()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-sky-50 px-4 py-2 text-sky-800 transition hover:bg-sky-100"
+        >
+          اشتراک در تلگرام
+        </a>
+        <a
+          href={whatsappShareUrl.toString()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-emerald-50 px-4 py-2 text-emerald-800 transition hover:bg-emerald-100"
+        >
+          اشتراک در واتساپ
+        </a>
       </div>
     </section>
   );

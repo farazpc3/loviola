@@ -23,7 +23,7 @@ import { createPageMetadata } from '@/lib/site';
 export const metadata = createPageMetadata({
   title: 'فروشگاه محصولات',
   description:
-    'دسته‌بندی‌ها و محصولات شاپ هورنی را مرور کنید. برای ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.',
+    'دسته‌بندی‌ها و محصولات لاویولا را مرور کنید. برای ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.',
   path: '/shop',
 });
 

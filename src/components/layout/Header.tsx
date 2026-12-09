@@ -1,39 +1,31 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Search, Menu, Heart, ShoppingBag, XIcon } from 'lucide-react';
+import { Search, Menu, Heart, XIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/components/cart/CartProvider';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
   SheetTitle,
-  SheetHeader, // <-- Add this
-  SheetClose, // <-- Add this
+  SheetHeader,
+  SheetClose,
 } from '@/components/ui/sheet';
-// Add XIcon to your lucide-react imports
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-// Make sure this path is correct for your project structure
 import Logo from '@/components/Logo';
 import ThemeToggle from '@/components/theme/ThemeToggle';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { itemCount } = useCart();
-
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 40);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -41,14 +33,17 @@ export default function Header() {
     <header
       className={cn(
         'sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300',
-        isScrolled ? 'h-16 shadow-md' : 'h-20 shadow-sm',
+        isScrolled ? 'shadow-md' : 'shadow-sm',
       )}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
+      <div className={cn(
+        'mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 transition-[height] duration-300',
+        isScrolled ? 'h-16' : 'h-20',
+      )}>
         <div className="flex items-center gap-4">
           <Sheet>
-            <SheetTrigger className="bg-[#8bc34a] hover:bg-[#7cb342] text-white rounded-full px-5 h-9 sm:h-10 flex items-center gap-2 font-bold shadow-sm transition-colors shrink-0">
-              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
+            <SheetTrigger aria-label="باز کردن منوی دسته‌بندی" className="bg-[#8bc34a] hover:bg-[#7cb342] text-white rounded-full px-5 h-9 sm:h-10 flex items-center gap-2 font-bold shadow-sm transition-colors shrink-0">
+              <Menu aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5" />
               <span className="text-sm sm:text-base hidden sm:inline">منو</span>
             </SheetTrigger>
 
@@ -69,7 +64,7 @@ export default function Header() {
                   }
                 >
                   <XIcon className="h-5 w-5" />
-                  <span className="sr-only">Close</span>
+                  <span className="sr-only">بستن منو</span>
                 </SheetClose>
               </SheetHeader>
 
@@ -133,6 +128,7 @@ export default function Header() {
             <Input
               type="search"
               name="q"
+              aria-label="جستجوی محصولات"
               placeholder="جستجوی محصولات..."
               className="w-full rounded-full bg-gray-100 border-transparent pr-12 pl-4 focus-visible:ring-rose-500/20"
             />
@@ -149,29 +145,13 @@ export default function Header() {
             <Heart className="h-5 w-5" />
             <span className="font-medium">علاقه مندی</span>
           </Button>
-          {/* <div className="h-6 w-px bg-gray-200 hidden sm:block"></div>
-          <Button
-            variant="ghost"
-            className="gap-2 text-gray-600 hover:text-rose-500"
-            render={<Link href="/cart" />}
-          >
-            <span className="relative">
-              <ShoppingBag className="h-5 w-5" />
-              {itemCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex min-w-4 items-center justify-center rounded-full bg-emerald-800 px-1 text-[10px] font-bold leading-4 text-white">
-                  {itemCount.toLocaleString('fa-IR')}
-                </span>
-              )}
-            </span>
-            <span className="font-medium hidden sm:inline">سبد خرید</span>
-          </Button> */}
         </div>
       </div>
 
       <div
         className={cn(
           'md:hidden px-4 transition-all duration-300 overflow-hidden',
-          isScrolled ? 'max-h-0 opacity-0 pb-0' : 'max-h-20 opacity-100 pb-4',
+          isScrolled ? 'hidden' : 'max-h-20 opacity-100 pb-4',
         )}
       >
         <form action="/search" className="relative w-full">
@@ -179,6 +159,7 @@ export default function Header() {
           <Input
             type="search"
             name="q"
+            aria-label="جستجوی محصولات"
             placeholder="جستجوی محصولات..."
             className="w-full rounded-full bg-gray-100 border-transparent pr-12 pl-4 focus-visible:ring-rose-500/20"
           />

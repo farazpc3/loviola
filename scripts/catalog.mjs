@@ -279,7 +279,7 @@ async function showProducts() {
 
 async function main() {
   while (true) {
-    console.log('\nمدیریت کاتالوگ Shop Horny');
+    console.log('\nمدیریت کاتالوگ Lovyola');
     console.log('1. افزودن محصول');
     console.log('2. افزودن دسته‌بندی');
     console.log('3. نمایش محصولات اخیر');

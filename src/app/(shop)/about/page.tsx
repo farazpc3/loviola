@@ -3,9 +3,9 @@ import { LockKeyhole, MessageCircle, PackageCheck } from 'lucide-react';
 import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
-  title: 'درباره شاپ هورنی',
+  title: 'درباره لاویولا',
   description:
-    'با فروشگاه فارسی شاپ هورنی و نحوه انتخاب، هماهنگی سفارش در تلگرام و پرداخت هنگام تحویل آشنا شوید.',
+    'با فروشگاه فارسی لاویولا و نحوه انتخاب، هماهنگی سفارش در تلگرام و پرداخت هنگام تحویل آشنا شوید.',
   path: '/about',
 });
 
@@ -34,10 +34,10 @@ export default function AboutPage() {
   return (
     <section className="mx-auto w-full max-w-4xl space-y-8 pb-10">
       <header className="rounded-3xl bg-emerald-950 px-6 py-10 text-white sm:px-10">
-        <p className="text-sm font-bold text-emerald-200">درباره شاپ هورنی</p>
+        <p className="text-sm font-bold text-emerald-200">درباره لاویولا</p>
         <h1 className="mt-2 text-3xl font-black">انتخاب آگاهانه، خرید راحت‌تر</h1>
         <p className="mt-4 max-w-2xl text-sm leading-8 text-emerald-50/90">
-          شاپ هورنی یک ویترین فارسی برای آشنایی و جست‌وجوی محصولات بزرگسالان
+          لاویولا یک ویترین فارسی برای آشنایی و جست‌وجوی محصولات بزرگسالان
           است. هدف این نسخه، ارائه کاتالوگی ساده و دسترس‌پذیر و فراهم کردن
           راهی روشن برای پرسش درباره محصولات است.
         </p>

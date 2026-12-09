@@ -4,7 +4,7 @@ import { createPageMetadata } from '@/lib/site';
 export const metadata = createPageMetadata({
   title: 'پرسش‌های پرتکرار',
   description:
-    'پاسخ پرسش‌های مربوط به ثبت سفارش در تلگرام، پرداخت هنگام تحویل، بررسی کالا و ارسال از شاپ هورنی.',
+    'پاسخ پرسش‌های مربوط به ثبت سفارش در تلگرام، پرداخت هنگام تحویل، بررسی کالا و ارسال از لاویولا.',
   path: '/faq',
 });
 

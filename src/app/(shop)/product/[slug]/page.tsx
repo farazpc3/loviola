@@ -19,7 +19,7 @@ import { db } from '@/prisma/db';
 import { BRAND_NAME, TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 import { isExternalImageUrl } from '@/lib/image';
 import { formatToman } from '@/lib/money';
-import { createPageMetadata } from '@/lib/site';
+import { absoluteSiteUrl, createPageMetadata } from '@/lib/site';
 
 const getProductBySlug = cache(async (slug: string) => {
   await connection();
@@ -54,6 +54,7 @@ export async function generateMetadata({
     title: product.name,
     description,
     path: `/product/${encodeURIComponent(product.slug)}`,
+    image: product.image,
   });
 }
 
@@ -99,8 +100,25 @@ async function ProductContent({
       category: category ? { name: category.name } : undefined,
     }));
 
+  const productUrl = absoluteSiteUrl(`/product/${encodeURIComponent(product.slug)}`);
+  const imageUrl = isExternalImageUrl(product.image)
+    ? product.image
+    : absoluteSiteUrl(product.image);
+  const productJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    ...(productUrl ? { url: productUrl } : {}),
+    ...(imageUrl ? { image: imageUrl } : {}),
+    ...(category ? { category: category.name } : {}),
+  }).replace(/</g, '\\u003c');
+
   return (
     <div className="space-y-10 pb-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLd }}
+      />
       <nav aria-label="مسیر صفحه" className="text-sm text-stone-500">
         <ol className="flex flex-wrap items-center gap-2">
           <li>

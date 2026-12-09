@@ -31,7 +31,7 @@ export default function HomeHero() {
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-50">
             <span className="size-1.5 rounded-full bg-rose-300" />
-            شاپ هورنی، همراه مطمئن انتخاب شما
+            لاویولا، همراه مطمئن انتخاب شما
           </span>
 
           <h1 className="mt-5 text-3xl font-black leading-[1.35] tracking-tight sm:text-4xl lg:text-5xl">

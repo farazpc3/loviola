@@ -20,7 +20,7 @@
     stroke-linejoin="round"
   />
 
-  <!-- "SH" Monogram Text -->
+  <!-- Lovyola monogram -->
   <text 
     x="50" 
     y="68" 
@@ -31,7 +31,7 @@
     fill="#111827" 
     letter-spacing="-2"
   >
-    SH
+    L
   </text>
   
   <!-- Accent Dot -->

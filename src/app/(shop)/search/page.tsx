@@ -14,7 +14,7 @@ import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
   title: 'جستجوی محصولات',
-  description: 'جستجوی محصولات در کاتالوگ شاپ هورنی.',
+  description: 'جستجوی محصولات در کاتالوگ لاویولا.',
   robots: { index: false, follow: true },
 });
 

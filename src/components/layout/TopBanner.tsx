@@ -30,7 +30,7 @@ export default function TopBanner() {
         rel="noopener noreferrer"
         className="text-center text-xs font-bold tracking-wide transition-colors hover:text-gray-200 sm:text-sm z-10"
       >
-        مشاهده محصولات در کانال تلگرام شاپ هورنی
+        مشاهده محصولات در کانال تلگرام لاویولا
       </a>
     </div>
   );

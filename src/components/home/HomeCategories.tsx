@@ -52,7 +52,7 @@ export default function HomeCategories({
   const visibleCategories = categories.length ? categories : fallbackCategories;
 
   return (
-    <section id="categories" className="space-y-5">
+    <section id="categories" className="scroll-mt-36 space-y-5 md:scroll-mt-24">
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold tracking-wide text-emerald-700">

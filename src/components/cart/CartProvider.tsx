@@ -30,8 +30,10 @@ type CartContextValue = {
   toggleWishlist: (product: ProductCardData) => void;
 };
 
-const STORAGE_KEY = 'shop-horny-cart-v1';
-const WISHLIST_STORAGE_KEY = 'shop-horny-wishlist-v1';
+const STORAGE_KEY = 'lovyola-cart-v1';
+const LEGACY_STORAGE_KEY = 'shop-horny-cart-v1';
+const WISHLIST_STORAGE_KEY = 'lovyola-wishlist-v1';
+const LEGACY_WISHLIST_STORAGE_KEY = 'shop-horny-wishlist-v1';
 const CartContext = createContext<CartContextValue | null>(null);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -91,9 +93,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const savedCart = window.localStorage.getItem(STORAGE_KEY);
+        const savedCart =
+          window.localStorage.getItem(STORAGE_KEY) ??
+          window.localStorage.getItem(LEGACY_STORAGE_KEY);
         if (savedCart) setItems(parseCart(JSON.parse(savedCart) as unknown));
-        const savedWishlist = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+        const savedWishlist =
+          window.localStorage.getItem(WISHLIST_STORAGE_KEY) ??
+          window.localStorage.getItem(LEGACY_WISHLIST_STORAGE_KEY);
         if (savedWishlist) {
           setWishlist(parseWishlist(JSON.parse(savedWishlist) as unknown));
         }
@@ -117,6 +123,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         WISHLIST_STORAGE_KEY,
         JSON.stringify(wishlist),
       );
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_WISHLIST_STORAGE_KEY);
       if (storageIssue) {
         queueMicrotask(() => setStorageIssue(null));
       }
