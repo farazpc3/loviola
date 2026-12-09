@@ -1,5 +1,5 @@
 import { and } from '@prisma/orm-postgres/orm-client';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 
 export const CATALOG_PAGE_SIZE = 12;
 
@@ -44,6 +44,7 @@ export async function getCatalogPage({
   page,
   sort,
 }: CatalogPageOptions) {
+  const db = getDb();
   const normalizedQuery = query.trim().slice(0, 100);
   const searchPattern = normalizedQuery
     ? `%${normalizedQuery.replace(/[\\%_]/g, (character) => `\\${character}`)}%`

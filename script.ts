@@ -1,6 +1,7 @@
-import { db } from './src/prisma/db.js';
+import { getDb } from './src/prisma/db.js';
 
 async function main() {
+  const db = getDb();
   const created = await db.orm.public.User.create({
     email: 'alice@example.com',
     name: 'Alice',

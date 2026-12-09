@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { connection } from 'next/server';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 import { getSiteUrl } from '@/lib/site';
 
 const staticRoutes = [
@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const siteUrl = getSiteUrl();
   if (!siteUrl) return [];
+
+  const db = getDb();
 
   const [categories, products] = await Promise.all([
     db.orm.public.Category.orderBy((category) => category.name.asc()).all(),

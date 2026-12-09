@@ -1,12 +1,11 @@
-import 'dotenv/config';
-import postgres from '@prisma/orm-postgres/runtime';
-import { contractFromJson } from '@prisma/orm-postgres/static';
-import type { Contract } from './contract.d.js';
-import contractJson from './contract.json' with { type: 'json' };
+import service from '../service.mts';
 
-export const contract = contractFromJson<Contract>(contractJson);
-
-export const db = postgres({
-  contract,
-  url: process.env['DATABASE_URL']!,
-});
+/**
+ * The typed Prisma ORM client, from the service's `db` dependency.
+ * Call this where the queries run — inside a page, route handler or server
+ * action — never at module scope: `next build` imports every route module
+ * without the runtime environment.
+ */
+export function getDb() {
+  return service.load().db.client;
+}

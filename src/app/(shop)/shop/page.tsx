@@ -17,7 +17,7 @@ import {
   getCatalogSort,
   getSearchParam,
 } from '@/lib/catalog';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
@@ -74,6 +74,7 @@ async function ShopContent({
 }) {
   await connection();
   const params = await searchParams;
+  const db = getDb();
   const [categories] = await Promise.all([
     db.orm.public.Category.orderBy((category) => category.name.asc()).all(),
   ]);

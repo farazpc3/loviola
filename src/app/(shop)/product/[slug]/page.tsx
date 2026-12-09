@@ -15,7 +15,7 @@ import TelegramOrderButton from '@/components/cart/TelegramOrderButton';
 import ProductCard, {
   type ProductCardData,
 } from '@/components/product/ProductCard';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 import { BRAND_NAME, TELEGRAM_SUPPORT_URL } from '@/lib/brand';
 import { isExternalImageUrl } from '@/lib/image';
 import { formatToman } from '@/lib/money';
@@ -23,6 +23,7 @@ import { createPageMetadata } from '@/lib/site';
 
 const getProductBySlug = cache(async (slug: string) => {
   await connection();
+  const db = getDb();
   return db.orm.public.Product.where({ slug }).first();
 });
 
@@ -84,6 +85,7 @@ async function ProductContent({
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
+  const db = getDb();
   const [category, relatedProducts] = await Promise.all([
     db.orm.public.Category.where({ id: product.categoryId }).first(),
     db.orm.public.Product.where({ categoryId: product.categoryId })

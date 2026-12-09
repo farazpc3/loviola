@@ -15,12 +15,13 @@ import {
   getCatalogSort,
   getSearchParam,
 } from '@/lib/catalog';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 import { BRAND_NAME } from '@/lib/brand';
 import { createPageMetadata } from '@/lib/site';
 
 const getCategoryBySlug = cache(async (slug: string) => {
   await connection();
+  const db = getDb();
   return db.orm.public.Category.where({ slug }).first();
 });
 

@@ -7,7 +7,7 @@ import HomeCategories from '@/components/home/HomeCategories';
 import HomeHero from '@/components/home/HomeHero';
 import ProductSection from '@/components/home/ProductSection';
 import StoreMarquee from '@/components/home/StoreMarquee';
-import { db } from '@/prisma/db';
+import { getDb } from '@/prisma/db';
 import { BRAND_NAME, BRAND_NAME_FA } from '@/lib/brand';
 import { createPageMetadata, getSiteUrl } from '@/lib/site';
 
@@ -113,6 +113,8 @@ async function HomepageContent() {
 async function getHomepageData() {
   'use cache';
   cacheLife({ stale: 1, revalidate: 2, expire: 10 });
+
+  const db = getDb();
 
   const [categories, latestProducts] = await Promise.all([
     db.orm.public.Category.orderBy((category) => category.createdAt.asc()).all(),
