@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: BRAND_NAME,
+  keywords: ['خرید دیلدو', 'دیلدو', 'فروشگاه دیلدو', 'لوازم بزرگسالان', 'ویبراتور'],
   openGraph: {
     type: 'website',
     locale: 'fa_IR',

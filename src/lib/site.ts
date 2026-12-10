@@ -39,9 +39,11 @@ export function createPageMetadata({
   path,
   robots,
   image,
+  keywords,
 }: {
   title: string;
   description: string;
+  keywords?: string[];
   path?: string;
   robots?: Metadata['robots'];
   image?: string;
@@ -55,6 +57,7 @@ export function createPageMetadata({
   return {
     title: { absolute: brandedTitle },
     description,
+    ...(keywords ? { keywords } : {}),
     ...(canonicalUrl
       ? {
           alternates: { canonical: canonicalUrl },

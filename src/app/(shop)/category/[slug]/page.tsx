@@ -39,11 +39,12 @@ export async function generateMetadata({
     };
   }
 
-  const description = `محصولات دسته‌بندی ${categoryName} را در ${BRAND_NAME} ببینید. برای موجودی و ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.`;
+  const description = `خرید ${categoryName} از ${BRAND_NAME}؛ محصولات دسته‌بندی ${categoryName} را ببینید. برای موجودی و ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.`;
 
   return createPageMetadata({
-    title: categoryName,
+    title: `خرید ${categoryName}`,
     description,
+    keywords: [`خرید ${categoryName}`, categoryName],
     ...(category
       ? { path: `/category/${encodeURIComponent(category.slug)}` }
       : { robots: { index: false, follow: false } }),

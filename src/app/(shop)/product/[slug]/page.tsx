@@ -48,11 +48,12 @@ export async function generateMetadata({
     };
   }
 
-  const description = `${product.name} را در ${BRAND_NAME} ببینید. ثبت سفارش فقط از طریق پشتیبانی تلگرام انجام می‌شود؛ پرداخت هنگام تحویل و پس از بررسی کالا است.`;
+  const description = `خرید ${product.name} از ${BRAND_NAME}. ثبت سفارش فقط از طریق پشتیبانی تلگرام انجام می‌شود؛ پرداخت هنگام تحویل و پس از بررسی کالا است.`;
 
   return createPageMetadata({
-    title: product.name,
+    title: `خرید ${product.name}`,
     description,
+    keywords: [`خرید ${product.name}`, product.name],
     path: `/product/${encodeURIComponent(product.slug)}`,
     image: product.image,
   });
@@ -108,6 +109,8 @@ async function ProductContent({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
+    brand: { '@type': 'Brand', name: BRAND_NAME },
+    description: `خرید ${product.name} از ${BRAND_NAME}`,
     ...(productUrl ? { url: productUrl } : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
     ...(category ? { category: category.name } : {}),
@@ -187,6 +190,17 @@ async function ProductContent({
                 : 'پس از تأیید موجودی در تلگرام اعلام می‌شود'}
             </p>
           </div>
+
+          {product.details && (
+            <div className="mt-5 rounded-2xl bg-stone-50 p-4">
+              <h2 className="text-sm font-black text-stone-900">
+                مشخصات و نکات محصول
+              </h2>
+              <p className="mt-3 whitespace-pre-line text-sm leading-7 text-stone-700">
+                {product.details}
+              </p>
+            </div>
+          )}
 
           <ul className="mt-5 space-y-3">
             <li className="flex items-center gap-2 text-sm text-stone-700">

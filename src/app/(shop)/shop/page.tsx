@@ -21,10 +21,11 @@ import { db } from '@/prisma/db';
 import { createPageMetadata } from '@/lib/site';
 
 export const metadata = createPageMetadata({
-  title: 'فروشگاه محصولات',
+  title: 'خرید دیلدو، ویبراتور و لوازم بزرگسالان',
   description:
-    'دسته‌بندی‌ها و محصولات لاویولا را مرور کنید. برای ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.',
+    'خرید دیلدو و دسته‌بندی‌های محصولات بزرگسالان لاویولا را مرور کنید. برای ثبت سفارش با پشتیبانی تلگرام هماهنگ کنید.',
   path: '/shop',
+  keywords: ['خرید دیلدو', 'فروشگاه دیلدو', 'ویبراتور', 'باتم پلاگ'],
 });
 
 export default function ShopPage({

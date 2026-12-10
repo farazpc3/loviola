@@ -266,3 +266,48 @@
 .dark [class~="hover:bg-emerald-50"]:hover {
   background-color: oklch(0.28 0.045 160);
 }
+
+.dark [class~="bg-stone-50"] {
+  background-color: var(--muted);
+}
+
+.dark [class~="text-emerald-950"]:not([class~="bg-white"]):not([class~="bg-emerald-50"]):not([class~="bg-gradient-to-br"]) {
+  color: var(--foreground);
+}
+
+.dark [class~="hover:text-emerald-950"]:hover {
+  color: oklch(0.9 0.08 160);
+}
+
+.dark [class~="text-sky-800"],
+.dark [class~="hover:text-sky-800"]:hover {
+  color: oklch(0.82 0.09 235);
+}
+
+.dark [class~="text-rose-600"],
+.dark [class~="hover:text-rose-600"]:hover {
+  color: oklch(0.78 0.13 15);
+}
+
+.dark [class~="text-stone-300"] {
+  color: oklch(0.5 0.01 160);
+}
+
+.dark [class~="border-emerald-100"],
+.dark [class~="border-emerald-200"],
+.dark [class~="border-emerald-300"],
+.dark [class~="border-sky-200"],
+.dark [class~="hover:border-sky-200"]:hover,
+.dark [class~="hover:border-sky-300"]:hover {
+  border-color: oklch(0.42 0.05 160);
+}
+
+.dark [class~="hover:bg-sky-50"]:hover,
+.dark [class~="hover:bg-sky-100"]:hover {
+  background-color: oklch(0.3 0.045 235);
+}
+
+.dark [class~="text-gray-200"],
+.dark [class~="text-gray-100"] {
+  color: oklch(0.94 0.008 160);
+}

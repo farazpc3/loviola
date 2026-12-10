@@ -83,6 +83,7 @@ async function prepareProducts() {
       slug,
       image,
       price: 0,
+      details: source.details ?? undefined,
     });
   }
 
@@ -151,6 +152,7 @@ async function main() {
       slug: product.slug,
       price: product.price,
       image: product.image,
+      details: product.details,
       isBestseller: false,
       categoryId: category.id,
     };
@@ -158,6 +160,13 @@ async function main() {
   if (productRows.length > 0) {
     await db.orm.public.Product.createAll(productRows, {
       onConflict: 'skip',
+    });
+  }
+
+  for (const product of products) {
+    if (!product.details) continue;
+    await db.orm.public.Product.where({ slug: product.slug }).update({
+      details: product.details,
     });
   }
 

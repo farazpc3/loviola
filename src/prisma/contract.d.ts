@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'baf53ca28f942896a625f1f7d335591424b1fd594ed02a8fe765066caaa75251'>;
+  StorageHashBase<'4ddf02a1217abf504e8f9b3267c7d8dfae9d0e0d1c99ed04bbccbda478e42a54'>;
 export type ExecutionHash =
   ExecutionHashBase<'03f8a3d605b49f0991687217c6203bb74d37e846f6c0f925007378a1acace752'>;
 export type ProfileHash =
@@ -316,6 +316,7 @@ export namespace Models {
   export type public_Product = {
     categoryId: FieldOutputTypes['public']['Product']['categoryId'];
     createdAt: FieldOutputTypes['public']['Product']['createdAt'];
+    details: FieldOutputTypes['public']['Product']['details'];
     id: FieldOutputTypes['public']['Product']['id'];
     image: FieldOutputTypes['public']['Product']['image'];
     isBestseller: FieldOutputTypes['public']['Product']['isBestseller'];
@@ -415,6 +416,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly details: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly id: {
@@ -611,6 +618,10 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly details: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -664,6 +675,7 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly categoryId: { readonly column: 'categoryId' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly details: { readonly column: 'details' };
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
                 readonly isBestseller: { readonly column: 'isBestseller' };

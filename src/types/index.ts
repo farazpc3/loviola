@@ -13,6 +13,7 @@ export type Product = {
   slug: string;
   price: number;
   image: string;
+  details: string | null;
   isBestseller: boolean;
   categoryId: string;
   createdAt: Date;
